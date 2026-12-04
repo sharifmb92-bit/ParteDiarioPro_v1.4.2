@@ -1583,7 +1583,7 @@
         </div>
         <div class="pluses-grid">
           <label class="plus-item" id="lbl_plusDietaComida">
-            <span class="plus-item-left"><input type="checkbox" id="plusDietaComida" data-autoplus="dietaComida"> Dieta Comida (13,63 €)</span>
+            <span class="plus-item-left"><input type="checkbox" id="plusDietaComida" data-autoplus="dietaComida"> Dieta Comida</span>
           </label>
           <div class="plus-item" id="lbl_plusTurnoPartido">
             <label class="plus-item-left" style="cursor:pointer; margin:0; color:inherit;">
@@ -1592,7 +1592,7 @@
             <input type="number" step="0.01" id="plusTurnoPartidoHoras" class="plus-hrs-input" value="0.00" title="Horas turno partido (2,00 a 4,00 h)">
           </div>
           <label class="plus-item" id="lbl_plusDietaCena">
-            <span class="plus-item-left"><input type="checkbox" id="plusDietaCena" data-autoplus="dietaCena"> Dieta Cena (11,35 €)</span>
+            <span class="plus-item-left"><input type="checkbox" id="plusDietaCena" data-autoplus="dietaCena"> Dieta Cena</span>
           </label>
           <label class="plus-item" id="lbl_plusRemolque">
             <span class="plus-item-left"><input type="checkbox" id="plusRemolque"> Plus Remolque Bicis</span>
@@ -1805,7 +1805,7 @@
         <li><strong>Resumen cómodo frente al ordenador:</strong> En el bloque de vehículos aparece primero el <em>Bus Nº</em> y a su lado <em>Km Ini</em> encima de <em>Km Fin</em>, junto con un único botón <em>Copiar Todo</em> abajo.</li>
         <li><strong>Historial desplegable:</strong> Toca <em>Ciclo 16–15</em> o <em>Mes 1–31</em> para abrir sus carpetas mensuales; dentro de cada mes puedes descargar su archivo <code>.json</code> completo o ver, editar y borrar cada día.</li>
         <li><strong>Supervisión inmediata:</strong> Aviso instantáneo si pones una hora de fin sin inicio o si introduces datos de vehículo sin poner el número de bus.</li>
-        <li><strong>Dietas exactas (Acuerdo 2026):</strong> Comida (13,63 €) si empiezas antes de las 13:00 y haces más de 6h acabando ≥ 15:30, o ≥ 9h acabando ≥ 15:00. Cena (11,35 €) si la jornada total supera las 6h (6h 01m+) y acabas ≥ 23:00.</li>
+        <li><strong>Dietas exactas (Acuerdo 2026):</strong> Comida si empiezas antes de las 13:00 y haces más de 6h acabando ≥ 15:30, o ≥ 9h acabando ≥ 15:00. Cena si la jornada total supera las 6h (6h 01m+) y acabas ≥ 23:00.</li>
       </ul>
       <button type="button" id="btnEntendido" class="btn btn-success" style="width:100%;">¡Entendido!</button>
     </div>
@@ -1860,7 +1860,7 @@
       let lastAppliedTemplate = { 1: '', 2: '', 3: '', 4: '', 5: '' };
       let currentResumenData = null;
       let cloudSyncKey = '';
-      let openModes = new Set(['ciclo16']); // Desplegables principales: 'ciclo16' y 'natural'
+      let openModes = new Set(['ciclo16']);
       let openFolderKeys = new Set();
 
       let manualAjuste = false;
@@ -3065,8 +3065,8 @@
       function getPlusesList(data) {
         const p = data.pluses || {};
         const list = [];
-        if (p.dietaComida) list.push('Dieta Comida (13,63 €)');
-        if (p.dietaCena) list.push('Dieta Cena (11,35 €)');
+        if (p.dietaComida) list.push('Dieta Comida');
+        if (p.dietaCena) list.push('Dieta Cena');
         if (p.turnoPartido) list.push(`Plus Turno Partido (${formatNum(p.turnoPartidoHoras)} h)`);
         if (p.nocturnidad) list.push(`Nocturnidad (${formatNum(p.nocturnidadHoras)} h)`);
         if (p.festivo) list.push('Plus Día Festivo');
