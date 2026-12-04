@@ -1,0 +1,3883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1e293b">
+  <meta name="description" content="Parte Diario Pro v1.4.2 - Control de jornada, servicios, vehículos y archivo por ciclo 16-15">
+  <title>Parte Diario Pro v1.4.2</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --subcard: #fafafa;
+      --subcard-alt: #eef2f6;
+      --header-bg: #1e293b;
+      --card-hdr: #e2e8f0;
+      --card-hdr-text: #1e293b;
+      --primary: #1e293b;
+      --accent: #0284c7;
+      --accent-light: #e0f2fe;
+      --accent-border: #bae6fd;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --input-bg: #ffffff;
+      --readonly-bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --gray-soft: #94a3b8;
+
+      --sec-conductor-bg: #f8fafc;
+      --sec-conductor-border: #cbd5e1;
+      --fichador-bg: #f1f5f9;
+      --fichador-border: #94a3b8;
+      --fichador-hdr: #cbd5e1;
+      --sec-servicios-bg: #ffffff;
+      --sec-servicios-border: #cbd5e1;
+      --sec-formacion-bg: #f5f3ff;
+      --sec-formacion-border: #ddd6fe;
+      --sec-formacion-hdr: #ede9fe;
+      --sec-pluses-bg: #f0fdf4;
+      --sec-pluses-border: #bbf7d0;
+      --sec-pluses-hdr: #dcfce7;
+      --sec-incidencias-bg: #fffbeb;
+      --sec-incidencias-border: #fde68a;
+      --sec-incidencias-hdr: #fef3c7;
+
+      --srv1-bg: #f0f9ff;
+      --srv1-border: #bae6fd;
+      --srv1-badge: #0284c7;
+
+      --srv2-bg: #f0fdf4;
+      --srv2-border: #bbf7d0;
+      --srv2-badge: #15803d;
+
+      --srv3-bg: #fffbeb;
+      --srv3-border: #fde68a;
+      --srv3-badge: #b45309;
+
+      --srv4-bg: #faf5ff;
+      --srv4-border: #e9d5ff;
+      --srv4-badge: #7e22ce;
+
+      --srv5-bg: #fff1f2;
+      --srv5-border: #fecdd3;
+      --srv5-badge: #be123c;
+    }
+
+    body.dark-mode {
+      --bg: #18181b;
+      --card: #222226;
+      --subcard: #27272c;
+      --subcard-alt: #313138;
+      --header-bg: #141417;
+      --card-hdr: #2e2e34;
+      --card-hdr-text: #f4f4f5;
+      --primary: #27272a;
+      --accent: #38bdf8;
+      --accent-light: #1e293b;
+      --accent-border: #0284c7;
+      --border: #3f3f46;
+      --border-soft: #323238;
+      --input-bg: #2a2a30;
+      --readonly-bg: #242429;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --gray-soft: #71717a;
+
+      --sec-conductor-bg: #222226;
+      --sec-conductor-border: #3f3f46;
+      --fichador-bg: #252529;
+      --fichador-border: #52525b;
+      --fichador-hdr: #34343a;
+      --sec-servicios-bg: #222226;
+      --sec-servicios-border: #3f3f46;
+      --sec-formacion-bg: #231f30;
+      --sec-formacion-border: #4c1d95;
+      --sec-formacion-hdr: #2e2647;
+      --sec-pluses-bg: #1a2822;
+      --sec-pluses-border: #166534;
+      --sec-pluses-hdr: #1e382b;
+      --sec-incidencias-bg: #29231a;
+      --sec-incidencias-border: #78350f;
+      --sec-incidencias-hdr: #382e1e;
+
+      --srv1-bg: #1a2633;
+      --srv1-border: #0369a1;
+      --srv1-badge: #0284c7;
+
+      --srv2-bg: #192921;
+      --srv2-border: #15803d;
+      --srv2-badge: #16a34a;
+
+      --srv3-bg: #2b2419;
+      --srv3-border: #92400e;
+      --srv3-badge: #d97706;
+
+      --srv4-bg: #251d30;
+      --srv4-border: #6b21a8;
+      --srv4-badge: #9333ea;
+
+      --srv5-bg: #2c1b21;
+      --srv5-border: #9f1239;
+      --srv5-badge: #e11d48;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      box-sizing: border-box;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    body {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      box-sizing: border-box;
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    header {
+      background: var(--header-bg);
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-title h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .header-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: #a1a1aa;
+      flex-wrap: wrap;
+    }
+
+    .draft-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(22, 163, 74, 0.2);
+      color: #86efac;
+      padding: 1px 7px;
+      border-radius: 99px;
+      font-size: 0.68rem;
+      font-weight: 600;
+    }
+
+    .draft-pill.editing {
+      background: rgba(217, 119, 6, 0.28);
+      color: #fcd34d;
+    }
+
+    .cloud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      padding: 1px 7px;
+      border-radius: 99px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cloud-pill.offline {
+      background: rgba(161, 161, 170, 0.2);
+      color: #d4d4d8;
+    }
+
+    .cloud-pill.err {
+      background: rgba(220, 38, 38, 0.28);
+      color: #fca5a5;
+    }
+
+    .btn-cancel-edit {
+      background: rgba(220, 38, 38, 0.28);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      border-radius: 99px;
+      padding: 1px 7px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-icon {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-icon:active {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .tabs {
+      display: flex;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 62px;
+      z-index: 90;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px 8px;
+      border: none;
+      background: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: var(--subcard);
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .card.card-conductor {
+      background: var(--sec-conductor-bg);
+      border-color: var(--sec-conductor-border);
+    }
+
+    .card.card-fichador {
+      background: var(--fichador-bg);
+      border-color: var(--fichador-border);
+    }
+
+    .card.card-fichador .card-header {
+      background: var(--fichador-hdr);
+    }
+
+    .card.card-servicios {
+      background: var(--sec-servicios-bg);
+      border-color: var(--sec-servicios-border);
+    }
+
+    .card.card-formacion {
+      background: var(--sec-formacion-bg);
+      border-color: var(--sec-formacion-border);
+    }
+
+    .card.card-formacion .card-header {
+      background: var(--sec-formacion-hdr);
+    }
+
+    .card.card-pluses {
+      background: var(--sec-pluses-bg);
+      border-color: var(--sec-pluses-border);
+    }
+
+    .card.card-pluses .card-header {
+      background: var(--sec-pluses-hdr);
+    }
+
+    .card.card-incidencias {
+      background: var(--sec-incidencias-bg);
+      border-color: var(--sec-incidencias-border);
+    }
+
+    .card.card-incidencias .card-header {
+      background: var(--sec-incidencias-hdr);
+    }
+
+    .card-header {
+      background: var(--card-hdr);
+      color: var(--card-hdr-text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      padding: 7px 10px;
+      border-radius: 7px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      letter-spacing: 0.4px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .card-header.dark {
+      background: #1e293b;
+      color: #fff;
+    }
+
+    body.dark-mode .card-header.dark {
+      background: #2e2e34;
+      border: 1px solid #3f3f46;
+    }
+
+    .req-star {
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    input[type="time"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--input-bg);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    body.dark-mode input[type="date"],
+    body.dark-mode input[type="time"] {
+      color-scheme: dark;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2);
+    }
+
+    input[readonly] {
+      background: var(--readonly-bg);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .field-error {
+      border: 2px solid var(--danger) !important;
+      background-color: rgba(220, 38, 38, 0.14) !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2) !important;
+    }
+
+    .fichaje-hdr-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-mini-clear {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 1px 4px;
+      text-decoration: underline;
+    }
+
+    .btn-mini-clear:active {
+      color: var(--danger);
+    }
+
+    .service-item {
+      border: 1px solid var(--border-soft);
+      border-left-width: 4px;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: var(--subcard);
+    }
+
+    .srv-theme-1 { background: var(--srv1-bg) !important; border-color: var(--srv1-border) !important; border-left-color: var(--srv1-badge) !important; }
+    .srv-theme-1 .badge { background: var(--srv1-badge) !important; color: #fff !important; }
+
+    .srv-theme-2 { background: var(--srv2-bg) !important; border-color: var(--srv2-border) !important; border-left-color: var(--srv2-badge) !important; }
+    .srv-theme-2 .badge { background: var(--srv2-badge) !important; color: #fff !important; }
+
+    .srv-theme-3 { background: var(--srv3-bg) !important; border-color: var(--srv3-border) !important; border-left-color: var(--srv3-badge) !important; }
+    .srv-theme-3 .badge { background: var(--srv3-badge) !important; color: #fff !important; }
+
+    .srv-theme-4 { background: var(--srv4-bg) !important; border-color: var(--srv4-border) !important; border-left-color: var(--srv4-badge) !important; }
+    .srv-theme-4 .badge { background: var(--srv4-badge) !important; color: #fff !important; }
+
+    .srv-theme-5 { background: var(--srv5-bg) !important; border-color: var(--srv5-border) !important; border-left-color: var(--srv5-badge) !important; }
+    .srv-theme-5 .badge { background: var(--srv5-badge) !important; color: #fff !important; }
+
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      background: #1e293b;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .type-checks {
+      display: flex;
+      gap: 10px;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+
+    .check-pill {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .check-pill input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+    }
+
+    .service-times {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.85fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .service-desc {
+      display: grid;
+      grid-template-columns: 0.7fr 2fr;
+      gap: 8px;
+    }
+
+    .hours-summary {
+      background: var(--accent-light);
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr 1fr;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .hours-summary .total-box {
+      background: #1e293b;
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    body.dark-mode .hours-summary .total-box {
+      background: #18181b;
+      border: 1px solid var(--accent-border);
+    }
+
+    .hours-summary .total-box small {
+      display: block;
+      font-size: 0.7rem;
+      color: #cbd5e1;
+    }
+
+    .hours-summary .total-box strong {
+      font-size: 1.2rem;
+    }
+
+    .auto-hint {
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-top: 6px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .auto-hint.warn {
+      color: #d97706;
+      background: rgba(217, 119, 6, 0.12);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      padding: 6px 9px;
+      border-radius: 7px;
+    }
+
+    .pluses-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .plus-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 42px;
+      padding: 6px 8px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--input-bg);
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .plus-item-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .plus-item.checked-highlight {
+      background: #dcfce7;
+      border-color: #4ade80;
+      color: #14532d;
+    }
+
+    body.dark-mode .plus-item.checked-highlight {
+      background: #143622;
+      border-color: #22c55e;
+      color: #bbf7d0;
+    }
+
+    .plus-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .plus-hrs-input {
+      width: 54px !important;
+      padding: 3px 4px !important;
+      font-size: 0.8rem !important;
+      font-weight: 700;
+      text-align: center;
+      border-radius: 6px !important;
+    }
+
+    .cash-row {
+      display: grid;
+      grid-template-columns: 95px 1fr 100px;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .denom-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+      text-align: right;
+      padding-right: 6px;
+    }
+
+    .cash-subtotal {
+      text-align: right;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .total-banner {
+      background: var(--readonly-bg);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .total-banner.final {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: #fff;
+    }
+
+    body.dark-mode .total-banner.final {
+      background: #18181b;
+      border-color: var(--accent);
+    }
+
+    .total-banner span {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .total-banner strong {
+      font-size: 1.35rem;
+    }
+
+    .discount-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .vehicle-block {
+      border: 1px solid var(--border-soft);
+      border-left-width: 4px;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: var(--subcard);
+    }
+
+    .station-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    /* DESPLEGABLES DE CICLO 16-15 Y MES 1-31 EN HISTORIAL */
+    .mode-accordion {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: var(--subcard);
+      overflow: hidden;
+    }
+
+    .mode-accordion-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 13px;
+      background: var(--card-hdr);
+      color: var(--card-hdr-text);
+      cursor: pointer;
+      user-select: none;
+      gap: 8px;
+    }
+
+    .mode-accordion-hdr strong {
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mode-accordion-hdr small {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .mode-accordion-body {
+      display: none;
+      padding: 10px;
+      background: var(--card);
+    }
+
+    .mode-accordion.open > .mode-accordion-body {
+      display: block;
+    }
+
+    .month-folder {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: var(--subcard);
+      overflow: hidden;
+    }
+
+    .month-folder:last-child {
+      margin-bottom: 0;
+    }
+
+    .month-folder-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--subcard-alt);
+      color: var(--text);
+      cursor: pointer;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .month-folder-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .month-folder-title strong {
+      font-size: 0.89rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .month-range-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(2, 132, 199, 0.15);
+      color: var(--accent);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .month-folder-title small {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .month-folder-body {
+      padding: 9px;
+      display: none;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .month-folder.open > .month-folder-body {
+      display: block;
+    }
+
+    .month-actions-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 8px;
+      background: var(--input-bg);
+      gap: 8px;
+    }
+
+    .history-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .history-item.active-edit {
+      border: 2px solid var(--warning);
+      background: rgba(217, 119, 6, 0.14);
+    }
+
+    .history-info strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .history-info small {
+      color: var(--muted);
+      font-size: 0.77rem;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .cloud-box {
+      background: var(--fichador-bg);
+      border: 1px solid var(--fichador-border);
+      border-radius: 10px;
+      padding: 11px;
+      margin-bottom: 12px;
+    }
+
+    .cloud-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 10px calc(14px + env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-left, 0px));
+      display: flex;
+      gap: 10px;
+      z-index: 95;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    body.dark-mode .btn-primary {
+      color: #09090b;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: var(--readonly-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      flex: 0.6;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      border-radius: 6px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .app-footer {
+      text-align: center;
+      padding: 18px 10px 10px;
+      color: var(--gray-soft);
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      opacity: 0.75;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      padding: 16px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.35);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-card h2 {
+      font-size: 1.12rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .modal-card p, .modal-card li {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .modal-card strong {
+      color: var(--text);
+    }
+
+    .modal-card ul {
+      padding-left: 18px;
+      margin-bottom: 14px;
+    }
+
+    /* ESTILOS DE LOS 6 BLOQUES DEL RESUMEN */
+    .res-block {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px;
+      margin-bottom: 11px;
+      background: var(--subcard);
+    }
+
+    .res-block-hdr {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--card-hdr-text);
+      background: var(--card-hdr);
+      padding: 6px 9px;
+      border-radius: 7px;
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .res-block-hdr.dark {
+      background: #1e293b;
+      color: #fff;
+    }
+
+    body.dark-mode .res-block-hdr.dark {
+      background: #2e2e34;
+      border: 1px solid #3f3f46;
+    }
+
+    .res-inline-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .res-inline-chip {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .res-inline-chip span {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+
+    .res-inline-chip strong {
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.94rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .res-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .res-kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .res-kpi.highlight {
+      background: #1e293b;
+      color: #fff;
+      border-color: #1e293b;
+    }
+
+    body.dark-mode .res-kpi.highlight {
+      background: #18181b;
+      border-color: var(--accent);
+    }
+
+    .res-kpi small {
+      display: block;
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 2px;
+    }
+
+    .res-kpi strong {
+      font-size: 1.15rem;
+      color: inherit;
+      letter-spacing: 0.2px;
+    }
+
+    .res-srv-box {
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      border-radius: 9px;
+      padding: 8px 9px;
+      margin-bottom: 8px;
+      background: var(--card);
+    }
+
+    .res-srv-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .res-srv-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .res-srv-metrics {
+      display: grid;
+      grid-template-columns: 0.8fr 1fr 1fr 1fr 0.8fr;
+      gap: 4px;
+      background: var(--readonly-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 5px 4px;
+      text-align: center;
+    }
+
+    .res-srv-metric small {
+      display: block;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .res-srv-metric strong {
+      font-size: 0.93rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* BLOQUE 3: BUS Nº A LA IZQUIERDA Y KM INI ENCIMA DE KM FIN */
+    .res-veh-box {
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      background: var(--card);
+      display: grid;
+      grid-template-columns: auto minmax(90px, auto) 1fr auto;
+      align-items: center;
+      gap: 8px 12px;
+    }
+
+    .res-veh-bus-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .res-veh-bus-col small {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .res-veh-bus-col strong {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .res-veh-km-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      background: var(--readonly-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 4px 9px;
+    }
+
+    .res-veh-km-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.83rem;
+      white-space: nowrap;
+    }
+
+    .res-veh-km-line span {
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .res-veh-km-line strong {
+      color: var(--text);
+      font-size: 0.93rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .res-veh-extra-col {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 5px 8px;
+    }
+
+    .res-veh-item {
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .res-veh-item span {
+      color: var(--muted);
+      font-size: 0.77rem;
+      font-weight: 600;
+    }
+
+    .res-veh-item strong {
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .res-srv-pill {
+      display: inline-block;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .res-srv-pill.c1 { background: var(--srv1-badge); }
+    .res-srv-pill.c2 { background: var(--srv2-badge); }
+    .res-srv-pill.c3 { background: var(--srv3-badge); }
+    .res-srv-pill.c4 { background: var(--srv4-badge); }
+    .res-srv-pill.c5 { background: var(--srv5-badge); }
+
+    .res-plus-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .res-plus-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #4ade80;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    body.dark-mode .res-plus-row {
+      background: #143622;
+      color: #bbf7d0;
+      border-color: #22c55e;
+    }
+
+    .res-cash-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 8px;
+      margin-bottom: 8px;
+    }
+
+    .res-cash-cell {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+    }
+
+    .res-cash-cell span {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .res-cash-cell strong {
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .res-total-box {
+      background: #1e293b;
+      color: #fff;
+      border-radius: 8px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    body.dark-mode .res-total-box {
+      background: #18181b;
+      border: 1px solid var(--accent);
+    }
+
+    .res-total-box span {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .res-total-box strong {
+      font-size: 1.25rem;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #18181b;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      max-width: 92vw;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .toast.error {
+      background: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    @media (orientation: landscape) {
+      .container {
+        max-width: 960px;
+      }
+      .pluses-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .modal-card {
+        max-width: 720px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-title">
+      <h1>Parte Diario Pro</h1>
+      <div class="header-sub">
+        <span>v1.4.2</span>
+        <span id="draftStatusPill" class="draft-pill">Nuevo parte listo</span>
+        <span id="cloudStatusPill" class="cloud-pill offline" title="Pulsa para configurar la nube">Nube: Sin clave</span>
+        <button type="button" id="btnCancelEdit" class="btn-cancel-edit">Cancelar edición</button>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-icon" id="btnThemeToggle" title="Modo Nocturno" aria-label="Alternar modo oscuro">
+        <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <button type="button" class="btn-icon" id="btnHelp" title="Instrucciones">?</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button type="button" class="tab-btn active" data-tab="tab-jornada">1. Jornada</button>
+    <button type="button" class="tab-btn" data-tab="tab-vehiculos">2. Vehículos</button>
+    <button type="button" class="tab-btn" data-tab="tab-arqueo">3. Arqueo €</button>
+    <button type="button" class="tab-btn" data-tab="tab-historial">Historial</button>
+  </nav>
+
+  <div class="container">
+
+    <!-- TAB 1: JORNADA Y SERVICIOS -->
+    <section id="tab-jornada" class="tab-panel active">
+      <div class="card card-conductor">
+        <div class="card-header dark">
+          <span>Datos del Conductor</span>
+          <span style="font-size:0.7rem; color:#cbd5e1;">* Obligatorio</span>
+        </div>
+        <div class="grid-2">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="conductorNombre">Nombre y Apellidos <span class="req-star">*</span></label>
+            <input type="text" id="conductorNombre" placeholder="Ej: Nombre Apellidos">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="parteFecha">Día <span class="req-star">*</span></label>
+            <input type="date" id="parteFecha">
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-fichador">
+        <div class="card-header">
+          <span>Reloj Fichador (Toma y Deje) <span class="req-star">*</span></span>
+          <span id="totalFichadorBadge" style="color: var(--text);">0,00 h</span>
+        </div>
+        <p style="font-size:0.74rem; color:var(--muted); margin-bottom:8px;">
+          Toca una casilla vacía para fichar automáticamente la hora actual del móvil (puedes editarla si hace falta).
+        </p>
+        <div class="grid-2">
+          <div>
+            <div class="fichaje-hdr-row">
+              <label>Fich 1 (Ent/Sal) <span class="req-star">*</span></label>
+              <button type="button" class="btn-mini-clear" data-clear-fichaje="1" title="Vaciar Fichaje 1">Limpiar</button>
+            </div>
+            <div class="grid-2" style="margin-top:4px;">
+              <input type="time" id="fichaje1In" data-autofichaje="1">
+              <input type="time" id="fichaje1Out" data-autofichaje="1">
+            </div>
+          </div>
+          <div>
+            <div class="fichaje-hdr-row">
+              <label>Fich 2 (T. Partido)</label>
+              <button type="button" class="btn-mini-clear" data-clear-fichaje="2" title="Vaciar Fichaje 2">Limpiar</button>
+            </div>
+            <div class="grid-2" style="margin-top:4px;">
+              <input type="time" id="fichaje2In" data-autofichaje="2">
+              <input type="time" id="fichaje2Out" data-autofichaje="2">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-servicios">
+        <div class="card-header">
+          <span>Servicios (Hoja de Servicio) <span class="req-star">*</span></span>
+          <span id="subtotalServiciosBadge">0,00 h</span>
+        </div>
+        <p style="font-size:0.76rem; color:var(--muted); margin-bottom:10px;">
+          Cada servicio tiene su color propio (1 al 5) igual que su ficha de vehículo. Al elegir un servicio guardado se rellenan solos sus horarios y tipo (<b>R</b>, <b>Esc</b> o <b>D</b>).
+        </p>
+        <datalist id="turnosGuardadosList"></datalist>
+        <div id="serviciosContainer"></div>
+
+        <div class="hours-summary">
+          <div class="form-group" style="margin:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <label for="ajusteHoras">Ajuste (hrs)</label>
+              <button type="button" class="btn-sm" id="btnAutoAjuste6" style="background:var(--accent); color:#fff; padding:2px 6px; font-size:0.68rem;">Auto</button>
+            </div>
+            <input type="number" step="0.01" id="ajusteHoras" value="0" placeholder="0.00">
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>Suma Servicios</label>
+            <input type="text" id="sumaServiciosInput" readonly value="0,00">
+          </div>
+          <div class="total-box">
+            <small>TOTAL HORAS</small>
+            <strong id="totalHorasFinal">0,00</strong>
+          </div>
+        </div>
+        <div id="ajusteAutoMsg" class="auto-hint"></div>
+        <div id="corteAvisoMsg" class="auto-hint warn" style="display:none;"></div>
+      </div>
+
+      <div class="card card-formacion">
+        <div class="card-header">Acciones Formativas</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="formacionIn">Hora Inicio</label>
+            <input type="time" id="formacionIn">
+          </div>
+          <div class="form-group">
+            <label for="formacionOut">Hora Fin</label>
+            <input type="time" id="formacionOut">
+          </div>
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label for="formacionDesc">Descripción</label>
+          <input type="text" id="formacionDesc" placeholder="Cursos, Jornadas Técnicas, etc.">
+        </div>
+      </div>
+
+      <div class="card card-pluses">
+        <div class="card-header">
+          <span>Dietas y Pluses (Automáticos)</span>
+          <button type="button" class="btn-sm" id="btnRecalcularPluses" style="background:var(--primary); color:#fff;">Recalcular</button>
+        </div>
+        <div class="pluses-grid">
+          <label class="plus-item" id="lbl_plusDietaComida">
+            <span class="plus-item-left"><input type="checkbox" id="plusDietaComida" data-autoplus="dietaComida"> Dieta Comida (13,63 €)</span>
+          </label>
+          <div class="plus-item" id="lbl_plusTurnoPartido">
+            <label class="plus-item-left" style="cursor:pointer; margin:0; color:inherit;">
+              <input type="checkbox" id="plusTurnoPartido" data-autoplus="turnoPartido"> Plus T. Partido
+            </label>
+            <input type="number" step="0.01" id="plusTurnoPartidoHoras" class="plus-hrs-input" value="0.00" title="Horas turno partido (2,00 a 4,00 h)">
+          </div>
+          <label class="plus-item" id="lbl_plusDietaCena">
+            <span class="plus-item-left"><input type="checkbox" id="plusDietaCena" data-autoplus="dietaCena"> Dieta Cena (11,35 €)</span>
+          </label>
+          <label class="plus-item" id="lbl_plusRemolque">
+            <span class="plus-item-left"><input type="checkbox" id="plusRemolque"> Plus Remolque Bicis</span>
+          </label>
+          <label class="plus-item" id="lbl_plusFestivo">
+            <span class="plus-item-left"><input type="checkbox" id="plusFestivo"> Plus Día Festivo</span>
+          </label>
+          <label class="plus-item" id="lbl_plusDispCorte">
+            <span class="plus-item-left"><input type="checkbox" id="plusDispCorte"> Disp. Corte Máximo</span>
+          </label>
+          <label class="plus-item" id="lbl_plusPartidoEsp">
+            <span class="plus-item-left"><input type="checkbox" id="plusPartidoEsp"> P. T. Partido Esp.</span>
+          </label>
+          <div class="plus-item" id="lbl_plusNocturnidad">
+            <label class="plus-item-left" style="cursor:pointer; margin:0; color:inherit;">
+              <input type="checkbox" id="plusNocturnidad" data-autoplus="nocturnidad"> Nocturnidad
+            </label>
+            <input type="number" step="0.01" id="plusNocturnidadHoras" class="plus-hrs-input" value="0.00" title="Horas nocturnas (22:00-06:00)">
+          </div>
+          <label class="plus-item" id="lbl_plusKmsPart">
+            <span class="plus-item-left"><input type="checkbox" id="plusKmsPart"> Kms particulares</span>
+          </label>
+          <label class="plus-item" id="lbl_plusOtros">
+            <span class="plus-item-left"><input type="checkbox" id="plusOtros"> Otros Conceptos</span>
+          </label>
+        </div>
+        <div class="form-group" style="margin-top:8px; margin-bottom:0;">
+          <label for="plusRemolqueDetalle">Detalle Remolque / Otros (si aplica)</label>
+          <input type="text" id="plusRemolqueDetalle" placeholder="Opcional">
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VEHÍCULOS, REPOSTAJES E INCIDENCIAS -->
+    <section id="tab-vehiculos" class="tab-panel">
+      <div class="card card-servicios">
+        <div class="card-header">
+          <span>Vehículo/s Utilizado/s (Por Servicio)</span>
+          <span style="font-size:0.7rem; color:var(--muted);">Color sincronizado 1–5</span>
+        </div>
+        <div id="vehiculosContainer"></div>
+      </div>
+
+      <div class="card card-fichador">
+        <div class="card-header">Repostajes: Gasóleo / AdBlue</div>
+        <div id="repostajesContainer"></div>
+        <div style="margin-top:10px;">
+          <label>Estación de Servicio</label>
+          <div class="station-grid">
+            <label class="plus-item"><span class="plus-item-left"><input type="checkbox" class="station-chk" value="Roselló"> Roselló</span></label>
+            <label class="plus-item"><span class="plus-item-left"><input type="checkbox" class="station-chk" value="Hnos. Vivó"> Hnos. Vivó</span></label>
+            <label class="plus-item"><span class="plus-item-left"><input type="checkbox" class="station-chk" value="ELEM (Ferreries)"> ELEM (Ferreries)</span></label>
+            <label class="plus-item"><span class="plus-item-left"><input type="checkbox" class="station-chk" value="Mitjan Lloc"> Mitjan Lloc</span></label>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:10px; margin-bottom:0;">
+          <label for="adblueLitros">AdBlue (litros)</label>
+          <input type="number" step="0.01" id="adblueLitros" placeholder="0.00">
+        </div>
+      </div>
+
+      <div class="card card-incidencias">
+        <div class="card-header">Incidencias y Objetos Perdidos</div>
+        <div class="form-group">
+          <label for="incidenciasServicio">Informe abreviado de incidencias (Dpto. Tráfico)</label>
+          <textarea id="incidenciasServicio" rows="2" placeholder="Ej: nada"></textarea>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="objPerdido">Objeto perdido</label>
+            <input type="text" id="objPerdido">
+          </div>
+          <div class="form-group">
+            <label for="objBus">Bus Nº</label>
+            <input type="text" id="objBus">
+          </div>
+          <div class="form-group">
+            <label for="objExpedicion">Expedición</label>
+            <input type="text" id="objExpedicion">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="objObs">Observaciones objeto</label>
+          <input type="text" id="objObs">
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border-soft); margin:12px 0;">
+
+        <div class="form-group">
+          <label>Solicitud Libro de Reclamaciones</label>
+          <div class="grid-2" style="margin-top:4px;">
+            <label class="plus-item"><span class="plus-item-left"><input type="radio" name="reclamacion" value="no" checked> No se ha producido</span></label>
+            <label class="plus-item"><span class="plus-item-left"><input type="radio" name="reclamacion" value="si"> Sí se ha producido</span></label>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="hojaReclamacion">Hoja Reclamación Nº</label>
+            <input type="text" id="hojaReclamacion">
+          </div>
+          <div class="form-group">
+            <label for="libroReclamacion">Libro Reclamaciones Nº</label>
+            <input type="text" id="libroReclamacion">
+          </div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border-soft); margin:12px 0;">
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="anomaliaBus">Anomalía Vehículo (Bus Nº)</label>
+            <input type="text" id="anomaliaBus">
+          </div>
+          <div class="form-group">
+            <label for="anomaliaDesc">Breve descripción anomalía</label>
+            <input type="text" id="anomaliaDesc">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="sugerencias">Sugerencias, comentarios, propuestas de mejora</label>
+          <textarea id="sugerencias" rows="2"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ARQUEO RECAUDACIÓN -->
+    <section id="tab-arqueo" class="tab-panel">
+      <div class="card">
+        <div class="card-header dark">
+          <span>Arqueo Recaudación (Billetes y Monedas)</span>
+          <button type="button" class="btn-sm" id="btnLimpiarArqueo" style="background:#3f3f46; color:#fff;">Poner a 0</button>
+        </div>
+        <div id="arqueoRows"></div>
+
+        <div class="total-banner">
+          <span>TOTAL LIQ.:</span>
+          <strong id="totalBrutoArqueo">0,00 €</strong>
+        </div>
+
+        <div class="card-header" style="margin-top:14px;">A Descontar / Ajustes de Cuadre</div>
+        <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">
+          Introduce el concepto y el importe a descontar (ej. 5.50 resta 5,50 €). Si necesitas sumar una corrección, ponlo en negativo (ej. -5.50).
+        </p>
+        <div id="descuentosContainer"></div>
+
+        <div class="total-banner final">
+          <span>TOTAL FINAL:</span>
+          <strong id="totalFinalArqueo">0,00 €</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: HISTORIAL Y ARCHIVO DESPLEGABLE (CICLO 16-15 Y MES 1-31) -->
+    <section id="tab-historial" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <span>Sincronización Nube (Firebase)</span>
+          <button type="button" class="btn-sm" id="btnSyncNow" style="background:var(--accent); color:#fff;">Sincronizar ahora</button>
+        </div>
+        <div class="cloud-box">
+          <label for="cloudSyncKey">Clave Privada de Sincronización (misma clave en todos tus dispositivos)</label>
+          <div class="cloud-row">
+            <input type="password" id="cloudSyncKey" placeholder="Ej: clave-personal-2026" autocomplete="off">
+            <button type="button" class="btn-sm" id="btnSaveCloudKey" style="background:var(--success); color:#fff; padding:9px 12px;">Conectar</button>
+          </div>
+          <p id="cloudHelpText" style="font-size:0.74rem; color:var(--muted); margin-top:6px;">
+            Tus partes se guardan primero en el móvil (IndexedDB) y se suben automáticamente a Firestore para no perderse nunca aunque borres caché o cambies de teléfono.
+          </p>
+        </div>
+
+        <div class="card-header">
+          <span>Archivo de Partes</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="btn-sm" id="btnImportarMes" style="background:var(--primary); color:#fff;">Importar .json</button>
+            <button type="button" class="btn-sm" id="btnNuevoParte" style="background:var(--accent); color:#fff;">+ Nuevo Parte</button>
+          </div>
+        </div>
+
+        <input type="file" id="inputImportJson" accept=".json,application/json" style="display:none;">
+        <div id="historialLista">
+          <p style="color:var(--muted); font-size:0.85rem;">Cargando registros...</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <text x="12" y="15" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor" font-family="sans-serif">MB</text>
+      </svg>
+      <span>medbasha</span>
+    </footer>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="bottom-bar">
+    <button type="button" class="btn btn-outline" id="btnVerResumen">Resumen</button>
+    <button type="button" class="btn btn-success" id="btnGuardarParte">Guardar Parte</button>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">Guardado correctamente</div>
+
+  <!-- Modal Bienvenida / Ayuda -->
+  <div id="modalTutorial" class="modal-backdrop">
+    <div class="modal-card">
+      <h2>Parte Diario Pro v1.4.2</h2>
+      <p>Supervisión activa de fichajes y vehículos, historial desplegable por ciclo (16 al 15) o mes natural (1 al 31) y sincronización en Firebase Firestore:</p>
+      <ul>
+        <li><strong>Resumen cómodo frente al ordenador:</strong> En el bloque de vehículos aparece primero el <em>Bus Nº</em> y a su lado <em>Km Ini</em> encima de <em>Km Fin</em>, junto con un único botón <em>Copiar Todo</em> abajo.</li>
+        <li><strong>Historial desplegable:</strong> Toca <em>Ciclo 16–15</em> o <em>Mes 1–31</em> para abrir sus carpetas mensuales; dentro de cada mes puedes descargar su archivo <code>.json</code> completo o ver, editar y borrar cada día.</li>
+        <li><strong>Supervisión inmediata:</strong> Aviso instantáneo si pones una hora de fin sin inicio o si introduces datos de vehículo sin poner el número de bus.</li>
+        <li><strong>Dietas exactas (Acuerdo 2026):</strong> Comida (13,63 €) si empiezas antes de las 13:00 y haces más de 6h acabando ≥ 15:30, o ≥ 9h acabando ≥ 15:00. Cena (11,35 €) si la jornada total supera las 6h (6h 01m+) y acabas ≥ 23:00.</li>
+      </ul>
+      <button type="button" id="btnEntendido" class="btn btn-success" style="width:100%;">¡Entendido!</button>
+    </div>
+  </div>
+
+  <!-- Modal Resumen Rápido / Historial -->
+  <div id="modalResumen" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 id="resumenModalTitulo" style="margin:0;">Resumen para Ordenador</h2>
+        <button type="button" class="btn-sm" id="btnCerrarResumen" style="background:var(--card-hdr); color:var(--text);">Cerrar</button>
+      </div>
+      <div id="resumenContenido"></div>
+      <div style="margin-top:10px;">
+        <button type="button" id="btnCopiarResumen" class="btn btn-primary" style="width:100%; padding:10px; font-size:0.88rem;">Copiar Todo</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const APP_VERSION = '1.4.2';
+      const DB_NAME = 'ParteDiarioProDB';
+      const DB_VERSION = 1;
+      const STORE_PARTES = 'partes';
+      const STORE_CONFIG = 'config';
+
+      // CONFIGURACIÓN DE TU PROYECTO FIREBASE FIRESTORE
+      const FIREBASE_CONFIG = {
+        apiKey: 'AIzaSyBXetRzSJM1biFqGih3ZSR8JpEmWiArfpc',
+        projectId: 'partediariopro'
+      };
+
+      const MESES_NOMBRES = [
+        'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+        'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+      ];
+
+      const MESES_CORTOS = [
+        'ene', 'feb', 'mar', 'abr', 'may', 'jun',
+        'jul', 'ago', 'sep', 'oct', 'nov', 'dic'
+      ];
+
+      const DENOMINACIONES = [500, 200, 100, 50, 20, 10, 5, 2, 1, 0.50, 0.20, 0.10, 0.05, 0.02, 0.01];
+      let db = null;
+      let currentParteId = null;
+      let isEditingSaved = false;
+      let savedTurnosList = [];
+      let savedTurnosTemplates = {};
+      let lastAppliedTemplate = { 1: '', 2: '', 3: '', 4: '', 5: '' };
+      let currentResumenData = null;
+      let cloudSyncKey = '';
+      let openModes = new Set(['ciclo16']); // Desplegables principales: 'ciclo16' y 'natural'
+      let openFolderKeys = new Set();
+
+      let manualAjuste = false;
+      let manualPluses = {
+        dietaComida: false,
+        dietaCena: false,
+        turnoPartido: false,
+        nocturnidad: false
+      };
+
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch(() => {});
+      }
+
+      function getTodayLocalISO() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function getNowTimeHHMM() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        return `${hh}:${mm}`;
+      }
+
+      function getGroupKeyForDate(fechaStr, mode) {
+        if (!fechaStr || !/^\d{4}-\d{2}-\d{2}$/.test(fechaStr)) return 'sin-fecha';
+        const [yStr, mStr, dStr] = fechaStr.split('-');
+        let y = parseInt(yStr, 10);
+        let m = parseInt(mStr, 10);
+        const d = parseInt(dStr, 10);
+
+        if (mode === 'ciclo16' && d >= 16) {
+          m += 1;
+          if (m > 12) {
+            m = 1;
+            y += 1;
+          }
+        }
+        return `${y}-${String(m).padStart(2, '0')}`;
+      }
+
+      function formatFolderHeaderInfo(ymKey, mode) {
+        if (!ymKey || !/^\d{4}-\d{2}$/.test(ymKey)) {
+          return { title: 'Sin fecha', range: '' };
+        }
+        const [yStr, mStr] = ymKey.split('-');
+        const y = parseInt(yStr, 10);
+        const m = parseInt(mStr, 10);
+        const monthName = MESES_NOMBRES[m - 1] || mStr;
+
+        if (mode === 'ciclo16') {
+          let prevM = m - 1;
+          let prevY = y;
+          if (prevM < 1) {
+            prevM = 12;
+            prevY -= 1;
+          }
+          const prevShort = MESES_CORTOS[prevM - 1];
+          const currShort = MESES_CORTOS[m - 1];
+          const rangeText = prevY !== y
+            ? `16 ${prevShort} ${prevY} – 15 ${currShort} ${y}`
+            : `16 ${prevShort} – 15 ${currShort}`;
+          return {
+            title: `${monthName} ${y}`,
+            range: rangeText
+          };
+        }
+
+        return {
+          title: `${monthName} ${y}`,
+          range: `1 – 31 ${MESES_CORTOS[m - 1]}`
+        };
+      }
+
+      function parseHoursText(txt) {
+        if (!txt) return 0;
+        const clean = String(txt).replace(/\./g, '').replace(',', '.').replace(/[^\d.-]/g, '');
+        return parseFloat(clean) || 0;
+      }
+
+      function initDB() {
+        return new Promise((resolve, reject) => {
+          const request = indexedDB.open(DB_NAME, DB_VERSION);
+          request.onupgradeneeded = (e) => {
+            const database = e.target.result;
+            if (!database.objectStoreNames.contains(STORE_PARTES)) {
+              database.createObjectStore(STORE_PARTES, { keyPath: 'id' });
+            }
+            if (!database.objectStoreNames.contains(STORE_CONFIG)) {
+              database.createObjectStore(STORE_CONFIG, { keyPath: 'key' });
+            }
+          };
+          request.onsuccess = (e) => {
+            db = e.target.result;
+            resolve(db);
+          };
+          request.onerror = (e) => reject(e.target.error);
+        });
+      }
+
+      function dbGet(storeName, key) {
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readonly');
+          const req = tx.objectStore(storeName).get(key);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      function dbPut(storeName, data) {
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readwrite');
+          const req = tx.objectStore(storeName).put(data);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      function dbGetAll(storeName) {
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readonly');
+          const req = tx.objectStore(storeName).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      function dbDelete(storeName, key) {
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readwrite');
+          const req = tx.objectStore(storeName).delete(key);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      // === CAPA DE SINCRONIZACIÓN FIREBASE FIRESTORE REST API ===
+      function isFirebaseConfigured() {
+        return (
+          FIREBASE_CONFIG.apiKey &&
+          FIREBASE_CONFIG.projectId &&
+          !FIREBASE_CONFIG.apiKey.includes('TU_API_KEY') &&
+          !FIREBASE_CONFIG.projectId.includes('TU_PROJECT_ID') &&
+          cloudSyncKey.trim().length >= 4
+        );
+      }
+
+      function sanitizeCollectionKey(raw) {
+        return raw.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '_');
+      }
+
+      function getFirestoreBaseUrl() {
+        const safeKey = sanitizeCollectionKey(cloudSyncKey);
+        return `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FIREBASE_CONFIG.projectId)}/databases/(default)/documents/partes_pro_${safeKey}`;
+      }
+
+      function setCloudBadge(status, text) {
+        const pill = document.getElementById('cloudStatusPill');
+        if (!pill) return;
+        pill.className = 'cloud-pill' + (status === 'offline' ? ' offline' : status === 'err' ? ' err' : '');
+        pill.textContent = text;
+      }
+
+      async function cloudPushParte(parteData) {
+        if (!isFirebaseConfigured() || !navigator.onLine) return false;
+        try {
+          setCloudBadge('syncing', 'Nube: Subiendo...');
+          const url = `${getFirestoreBaseUrl()}/${encodeURIComponent(parteData.id)}?key=${encodeURIComponent(FIREBASE_CONFIG.apiKey)}`;
+          const body = {
+            fields: {
+              id: { stringValue: String(parteData.id) },
+              fecha: { stringValue: String(parteData.fecha || '') },
+              updatedAt: { stringValue: String(parteData.updatedAt || new Date().toISOString()) },
+              payload: { stringValue: JSON.stringify(parteData) }
+            }
+          };
+          const res = await fetch(url, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          setCloudBadge('ok', 'Nube: Sincronizado');
+          return true;
+        } catch (err) {
+          setCloudBadge('err', 'Nube: Pendiente');
+          return false;
+        }
+      }
+
+      async function cloudDeleteParte(parteId) {
+        if (!isFirebaseConfigured() || !navigator.onLine) return false;
+        try {
+          const url = `${getFirestoreBaseUrl()}/${encodeURIComponent(parteId)}?key=${encodeURIComponent(FIREBASE_CONFIG.apiKey)}`;
+          await fetch(url, { method: 'DELETE' });
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      async function cloudSyncAll(showFeedback = false) {
+        if (!FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey.includes('TU_API_KEY')) {
+          setCloudBadge('offline', 'Nube: Falta Config');
+          if (showFeedback) showToast('Configura apiKey y projectId en el código', true);
+          return;
+        }
+        if (!cloudSyncKey || cloudSyncKey.trim().length < 4) {
+          setCloudBadge('offline', 'Nube: Sin clave');
+          if (showFeedback) showToast('Introduce tu clave privada (mín. 4 caracteres)', true);
+          return;
+        }
+        if (!navigator.onLine) {
+          setCloudBadge('offline', 'Nube: Sin red');
+          if (showFeedback) showToast('Sin conexión · Guardado local en IndexedDB');
+          return;
+        }
+
+        try {
+          setCloudBadge('syncing', 'Nube: Sincronizando...');
+          const url = `${getFirestoreBaseUrl()}?pageSize=300&key=${encodeURIComponent(FIREBASE_CONFIG.apiKey)}`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const json = await res.json();
+
+          const localPartes = await dbGetAll(STORE_PARTES);
+          const localMap = new Map(localPartes.map(p => [p.id, p]));
+          const remoteMap = new Map();
+
+          (json.documents || []).forEach(doc => {
+            const payloadStr = doc.fields && doc.fields.payload && doc.fields.payload.stringValue;
+            if (!payloadStr) return;
+            try {
+              const parsed = JSON.parse(payloadStr);
+              if (parsed && parsed.id) {
+                remoteMap.set(parsed.id, parsed);
+              }
+            } catch (_) {}
+          });
+
+          let bajados = 0;
+          let subidos = 0;
+
+          for (const [id, remoteObj] of remoteMap.entries()) {
+            const localObj = localMap.get(id);
+            if (!localObj || (remoteObj.updatedAt || '') > (localObj.updatedAt || '')) {
+              remoteObj.isEditingSaved = false;
+              await dbPut(STORE_PARTES, remoteObj);
+              bajados++;
+            }
+          }
+
+          for (const [id, localObj] of localMap.entries()) {
+            const remoteObj = remoteMap.get(id);
+            if (!remoteObj || (localObj.updatedAt || '') > (remoteObj.updatedAt || '')) {
+              const ok = await cloudPushParte(localObj);
+              if (ok) subidos++;
+            }
+          }
+
+          setCloudBadge('ok', 'Nube: Sincronizado');
+          if (document.getElementById('tab-historial').classList.contains('active')) {
+            await renderHistorial();
+          }
+          if (showFeedback) {
+            showToast(`Nube al día (↓${bajados} descargados, ↑${subidos} subidos)`);
+          }
+        } catch (err) {
+          setCloudBadge('err', 'Nube: Error red');
+          if (showFeedback) showToast('No se pudo conectar con Firestore. Revisa tu clave o reglas.', true);
+        }
+      }
+
+      // === MEMORIA INTELIGENTE DE SERVICIOS ===
+      function renderTurnosDatalist() {
+        const datalist = document.getElementById('turnosGuardadosList');
+        if (!datalist) return;
+        datalist.innerHTML = '';
+        savedTurnosList.forEach(nombre => {
+          const opt = document.createElement('option');
+          opt.value = nombre;
+          const tpl = savedTurnosTemplates[nombre.toLowerCase()];
+          if (tpl && tpl.inicio && tpl.fin) {
+            const tipos = [tpl.r ? 'R' : '', tpl.esc ? 'Esc' : '', tpl.d ? 'D' : ''].filter(Boolean).join('/');
+            opt.label = `${tpl.inicio} - ${tpl.fin}${tipos ? ' [' + tipos + ']' : ''}`;
+          }
+          datalist.appendChild(opt);
+        });
+      }
+
+      async function rememberTurnoTemplate(rawText, srvData = null) {
+        const clean = (rawText || '').trim().replace(/\s+/g, ' ');
+        if (clean.length < 2) return;
+        const lower = clean.toLowerCase();
+        const filtered = savedTurnosList.filter(item => item.toLowerCase() !== lower);
+        savedTurnosList = [clean, ...filtered].slice(0, 80);
+
+        if (srvData && srvData.inicio && srvData.fin) {
+          savedTurnosTemplates[lower] = {
+            desc: clean,
+            inicio: srvData.inicio,
+            fin: srvData.fin,
+            r: !!srvData.r,
+            esc: !!srvData.esc,
+            d: !!srvData.d
+          };
+        }
+
+        renderTurnosDatalist();
+        await dbPut(STORE_CONFIG, { key: 'saved_turnos_desc', value: savedTurnosList });
+        await dbPut(STORE_CONFIG, { key: 'saved_turnos_templates', value: savedTurnosTemplates });
+      }
+
+      function tryAutoFillServiceFromTemplate(srvIdx, rawText) {
+        const clean = (rawText || '').trim().replace(/\s+/g, ' ');
+        if (!clean) {
+          lastAppliedTemplate[srvIdx] = '';
+          return false;
+        }
+        const lower = clean.toLowerCase();
+        const tpl = savedTurnosTemplates[lower];
+        if (!tpl || !tpl.inicio || !tpl.fin) return false;
+        if (lastAppliedTemplate[srvIdx] === lower) return false;
+
+        const inEl = document.getElementById(`srvIn_${srvIdx}`);
+        const outEl = document.getElementById(`srvOut_${srvIdx}`);
+        if (!inEl || !outEl) return false;
+
+        document.getElementById(`srvDesc_${srvIdx}`).value = tpl.desc || clean;
+        inEl.value = tpl.inicio;
+        outEl.value = tpl.fin;
+        document.getElementById(`srvTipoR_${srvIdx}`).checked = !!tpl.r;
+        document.getElementById(`srvTipoEsc_${srvIdx}`).checked = !!tpl.esc;
+        document.getElementById(`srvTipoD_${srvIdx}`).checked = !!tpl.d;
+
+        inEl.classList.remove('field-error');
+        outEl.classList.remove('field-error');
+        const checksBox = document.getElementById(`srvChecks_${srvIdx}`);
+        if (checksBox) checksBox.classList.remove('field-error');
+
+        lastAppliedTemplate[srvIdx] = lower;
+        showToast(`Servicio cargado: ${tpl.inicio} – ${tpl.fin}`);
+        return true;
+      }
+
+      function applyTheme(isDark) {
+        document.body.classList.toggle('dark-mode', isDark);
+        document.getElementById('iconMoon').style.display = isDark ? 'none' : 'block';
+        document.getElementById('iconSun').style.display = isDark ? 'block' : 'none';
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#18181b' : '#1e293b');
+      }
+
+      function formatNum(num) {
+        return Number(num || 0).toLocaleString('es-ES', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function timeToMinutes(timeStr) {
+        if (!timeStr) return null;
+        const [h, m] = timeStr.split(':').map(Number);
+        return h * 60 + m;
+      }
+
+      function calcDiffHours(start, end) {
+        const m1 = timeToMinutes(start);
+        const m2 = timeToMinutes(end);
+        if (m1 === null || m2 === null) return 0;
+        let diff = m2 - m1;
+        if (diff < 0) diff += 24 * 60;
+        return Math.round((diff / 60) * 100) / 100;
+      }
+
+      function overlapMinutes(aStart, aEnd, bStart, bEnd) {
+        return Math.max(0, Math.min(aEnd, bEnd) - Math.max(aStart, bStart));
+      }
+
+      function getNightMinutes(startStr, endStr) {
+        const m1 = timeToMinutes(startStr);
+        const m2 = timeToMinutes(endStr);
+        if (m1 === null || m2 === null) return 0;
+        let endAdj = m2;
+        if (endAdj <= m1) endAdj += 1440;
+
+        const nightWindows = [
+          [0, 360],
+          [1320, 1800],
+          [2760, 2880]
+        ];
+        return nightWindows.reduce((acc, [nStart, nEnd]) => acc + overlapMinutes(m1, endAdj, nStart, nEnd), 0);
+      }
+
+      let toastTimer = null;
+      function showToast(msg, isError = false) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.toggle('error', isError);
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), isError ? 3600 : 2200);
+      }
+
+      function updateEditModeUI() {
+        const pill = document.getElementById('draftStatusPill');
+        const btnSave = document.getElementById('btnGuardarParte');
+        const btnCancel = document.getElementById('btnCancelEdit');
+        if (isEditingSaved && currentParteId) {
+          pill.textContent = 'Parte guardado en pantalla';
+          pill.classList.add('editing');
+          btnSave.textContent = 'Actualizar Parte';
+          btnSave.className = 'btn btn-warning';
+          btnCancel.style.display = 'inline-block';
+        } else {
+          isEditingSaved = false;
+          pill.textContent = 'Nuevo parte listo';
+          pill.classList.remove('editing');
+          btnSave.textContent = 'Guardar Parte';
+          btnSave.className = 'btn btn-success';
+          btnCancel.style.display = 'none';
+        }
+      }
+
+      function clearFieldErrors() {
+        document.querySelectorAll('.field-error').forEach(el => el.classList.remove('field-error'));
+      }
+
+      function highlightError(tabId, elementId, message) {
+        clearFieldErrors();
+        switchTab(tabId);
+        const el = document.getElementById(elementId);
+        if (el) {
+          el.classList.add('field-error');
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (typeof el.focus === 'function') el.focus();
+        }
+        showToast(message, true);
+      }
+
+      function supervisarEntradaEnTiempoReal(target) {
+        if (!target || !target.id) return;
+
+        if (target.id === 'fichaje1Out' && target.value && !document.getElementById('fichaje1In').value) {
+          const inEl = document.getElementById('fichaje1In');
+          inEl.classList.add('field-error');
+          showToast('Aviso supervisor: has puesto hora de fin en Fich 1 sin poner la hora de inicio.', true);
+          return;
+        }
+        if (target.id === 'fichaje2Out' && target.value && !document.getElementById('fichaje2In').value) {
+          const inEl = document.getElementById('fichaje2In');
+          inEl.classList.add('field-error');
+          showToast('Aviso supervisor: has puesto hora de fin en Fich 2 sin poner la hora de inicio.', true);
+          return;
+        }
+
+        if (target.id.startsWith('srvOut_') && target.value) {
+          const idx = target.id.split('_')[1];
+          const inEl = document.getElementById(`srvIn_${idx}`);
+          if (inEl && !inEl.value) {
+            inEl.classList.add('field-error');
+            showToast(`Aviso supervisor: has puesto Hora Fin en Servicio ${idx} sin haber puesto la Hora Inicio.`, true);
+            return;
+          }
+        }
+
+        if (
+          target.id.startsWith('vehKmIn_') ||
+          target.id.startsWith('vehKmOut_') ||
+          target.id.startsWith('vehAceite_') ||
+          target.id.startsWith('vehLavado_')
+        ) {
+          const idx = target.id.split('_')[1];
+          const busEl = document.getElementById(`vehBus_${idx}`);
+          const tieneValor = target.id.startsWith('vehLavado_')
+            ? target.value === 'SI'
+            : target.value.trim() !== '';
+          if (tieneValor && busEl && !busEl.value.trim()) {
+            busEl.classList.add('field-error');
+            showToast(`Aviso supervisor: introduce de inmediato el Nº de BUS del Servicio ${idx}.`, true);
+          }
+        }
+      }
+
+      function validarParteObligatorio() {
+        clearFieldErrors();
+
+        const nombre = document.getElementById('conductorNombre').value.trim();
+        if (!nombre) {
+          highlightError('tab-jornada', 'conductorNombre', 'Falta tu Nombre y Apellidos');
+          return false;
+        }
+
+        const fecha = document.getElementById('parteFecha').value;
+        if (!fecha) {
+          highlightError('tab-jornada', 'parteFecha', 'Falta seleccionar el Día');
+          return false;
+        }
+
+        const f1In = document.getElementById('fichaje1In').value;
+        const f1Out = document.getElementById('fichaje1Out').value;
+        if (!f1In) {
+          highlightError('tab-jornada', 'fichaje1In', 'Falta la hora de Entrada (Toma) en Fich 1');
+          return false;
+        }
+        if (!f1Out) {
+          highlightError('tab-jornada', 'fichaje1Out', 'Falta la hora de Salida (Deje) en Fich 1');
+          return false;
+        }
+
+        const f2In = document.getElementById('fichaje2In').value;
+        const f2Out = document.getElementById('fichaje2Out').value;
+        if (f2In && !f2Out) {
+          highlightError('tab-jornada', 'fichaje2Out', 'Has puesto Entrada en Fich 2, falta la Salida');
+          return false;
+        }
+        if (!f2In && f2Out) {
+          highlightError('tab-jornada', 'fichaje2In', 'Has puesto Salida en Fich 2, falta la Entrada');
+          return false;
+        }
+
+        let serviciosCompletos = 0;
+        for (let i = 1; i <= 5; i++) {
+          const sIn = document.getElementById(`srvIn_${i}`).value;
+          const sOut = document.getElementById(`srvOut_${i}`).value;
+          const r = document.getElementById(`srvTipoR_${i}`).checked;
+          const esc = document.getElementById(`srvTipoEsc_${i}`).checked;
+          const d = document.getElementById(`srvTipoD_${i}`).checked;
+          const busNum = document.getElementById(`vehBus_${i}`).value.trim();
+          const kIn = document.getElementById(`vehKmIn_${i}`).value.trim();
+          const kOut = document.getElementById(`vehKmOut_${i}`).value.trim();
+          const aceite = document.getElementById(`vehAceite_${i}`).value.trim();
+          const lavado = document.getElementById(`vehLavado_${i}`).value;
+
+          if (sIn && !sOut) {
+            highlightError('tab-jornada', `srvOut_${i}`, `Falta Hora Fin en Servicio ${i}`);
+            return false;
+          }
+          if (!sIn && sOut) {
+            highlightError('tab-jornada', `srvIn_${i}`, `Falta Hora Inicio en Servicio ${i}`);
+            return false;
+          }
+
+          if ((r || esc || d) && (!sIn || !sOut)) {
+            highlightError('tab-jornada', `srvIn_${i}`, `Falta Hora Inicio y Fin en Servicio ${i}`);
+            return false;
+          }
+
+          if (sIn && sOut) {
+            serviciosCompletos++;
+            if (!r && !esc && !d) {
+              highlightError('tab-jornada', `srvChecks_${i}`, `Marca al menos una casilla (R, Esc o D) en Servicio ${i}`);
+              return false;
+            }
+            if (!busNum) {
+              highlightError('tab-vehiculos', `vehBus_${i}`, `Falta el Nº de BUS del Servicio ${i}`);
+              return false;
+            }
+          }
+
+          const tieneDatosVehiculo = Boolean(busNum || kIn || kOut || aceite || lavado === 'SI');
+          const requiereKms = Boolean((sIn && sOut) || busNum || kIn || kOut);
+          if (tieneDatosVehiculo && !busNum) {
+            highlightError('tab-vehiculos', `vehBus_${i}`, `Falta el Nº de BUS en Vehículo Servicio ${i}`);
+            return false;
+          }
+          if (requiereKms) {
+            if (kIn === '') {
+              highlightError('tab-vehiculos', `vehKmIn_${i}`, `Falta Km Inicial del Bus ${busNum} (Servicio ${i})`);
+              return false;
+            }
+            if (kOut === '') {
+              highlightError('tab-vehiculos', `vehKmOut_${i}`, `Falta Km Final del Bus ${busNum} (Servicio ${i})`);
+              return false;
+            }
+            if (Number(kOut) < Number(kIn)) {
+              highlightError('tab-vehiculos', `vehKmOut_${i}`, `Km Final no puede ser menor que Km Inicial (Servicio ${i})`);
+              return false;
+            }
+          }
+        }
+
+        if (serviciosCompletos === 0) {
+          highlightError('tab-jornada', 'srvIn_1', 'Debes rellenar al menos el Servicio 1');
+          return false;
+        }
+
+        return true;
+      }
+
+      function updatePlusHighlights() {
+        document.querySelectorAll('.plus-item input[type="checkbox"]').forEach(chk => {
+          const parent = chk.closest('.plus-item');
+          if (parent) {
+            parent.classList.toggle('checked-highlight', chk.checked);
+          }
+        });
+      }
+
+      function buildUI() {
+        const servContainer = document.getElementById('serviciosContainer');
+        for (let i = 1; i <= 5; i++) {
+          const div = document.createElement('div');
+          div.className = `service-item srv-theme-${i}`;
+          div.innerHTML = `
+            <div class="service-top">
+              <span class="badge">Servicio ${i}</span>
+              <div class="type-checks" id="srvChecks_${i}">
+                <label class="check-pill"><input type="checkbox" id="srvTipoR_${i}"> R</label>
+                <label class="check-pill"><input type="checkbox" id="srvTipoEsc_${i}"> Esc</label>
+                <label class="check-pill"><input type="checkbox" id="srvTipoD_${i}"> D</label>
+              </div>
+            </div>
+            <div class="service-times">
+              <div>
+                <label>Hora Inicio</label>
+                <input type="time" id="srvIn_${i}" data-srv="${i}">
+              </div>
+              <div>
+                <label>Hora Fin</label>
+                <input type="time" id="srvOut_${i}" data-srv="${i}">
+              </div>
+              <div>
+                <label>Horas</label>
+                <input type="text" id="srvTotal_${i}" readonly value="0,00">
+              </div>
+            </div>
+            <div class="service-desc">
+              <div>
+                <label>Nº PAX</label>
+                <input type="number" id="srvPax_${i}" placeholder="0">
+              </div>
+              <div>
+                <label>Descripción Servicio</label>
+                <input type="text" id="srvDesc_${i}" list="turnosGuardadosList" autocomplete="off" placeholder="Ej: Línea 01 mañana">
+              </div>
+            </div>
+          `;
+          servContainer.appendChild(div);
+        }
+
+        const vehContainer = document.getElementById('vehiculosContainer');
+        for (let i = 1; i <= 5; i++) {
+          const div = document.createElement('div');
+          div.className = `vehicle-block srv-theme-${i}`;
+          div.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="badge">Servicio ${i}</span>
+              <span id="kmRecorridos_${i}" style="font-size:0.78rem; font-weight:700; color:var(--accent);">0 km</span>
+            </div>
+            <div class="grid-3">
+              <div class="form-group" style="margin:0;">
+                <label>BUS Nº <span class="req-star">*</span></label>
+                <input type="text" id="vehBus_${i}" placeholder="Ej: 76">
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Km Inicial <span class="req-star">*</span></label>
+                <input type="number" id="vehKmIn_${i}" data-veh="${i}" placeholder="0">
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Km Final <span class="req-star">*</span></label>
+                <input type="number" id="vehKmOut_${i}" data-veh="${i}" placeholder="0">
+              </div>
+            </div>
+            <div class="grid-2" style="margin-top:8px;">
+              <div class="form-group" style="margin:0;">
+                <label>Aceite añadido (ltrs)</label>
+                <input type="number" step="0.1" id="vehAceite_${i}" placeholder="0">
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Puente de Lavado</label>
+                <select id="vehLavado_${i}">
+                  <option value="NO">NO</option>
+                  <option value="SI">SÍ</option>
+                </select>
+              </div>
+            </div>
+          `;
+          vehContainer.appendChild(div);
+        }
+
+        const repContainer = document.getElementById('repostajesContainer');
+        for (let i = 1; i <= 5; i++) {
+          const div = document.createElement('div');
+          div.className = `vehicle-block srv-theme-${i}`;
+          div.innerHTML = `
+            <div style="margin-bottom:6px;"><span class="badge">Repostaje Servicio ${i}</span></div>
+            <div class="grid-3">
+              <div class="form-group" style="margin:0;">
+                <label>Gasoil (ltrs)</label>
+                <input type="number" step="0.01" id="repLitros_${i}" placeholder="0.00">
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Importe (€)</label>
+                <input type="number" step="0.01" id="repEuros_${i}" placeholder="0.00">
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Kms repostaje</label>
+                <input type="number" id="repKms_${i}" placeholder="0">
+              </div>
+            </div>
+          `;
+          repContainer.appendChild(div);
+        }
+
+        const arqContainer = document.getElementById('arqueoRows');
+        DENOMINACIONES.forEach((valor, idx) => {
+          const row = document.createElement('div');
+          row.className = 'cash-row';
+          row.innerHTML = `
+            <div class="denom-label">${formatNum(valor)} € =</div>
+            <input type="number" inputmode="numeric" min="0" id="cashQty_${idx}" data-val="${valor}" placeholder="Cant.">
+            <div class="cash-subtotal" id="cashSub_${idx}">0,00 €</div>
+          `;
+          arqContainer.appendChild(row);
+        });
+
+        const descContainer = document.getElementById('descuentosContainer');
+        for (let i = 1; i <= 4; i++) {
+          const row = document.createElement('div');
+          row.className = 'discount-row';
+          row.innerHTML = `
+            <input type="text" id="descConcepto_${i}" placeholder="Concepto ${i} (opcional)">
+            <input type="number" step="0.01" id="descImporte_${i}" placeholder="0,00 €">
+          `;
+          descContainer.appendChild(row);
+        }
+      }
+
+      // Motor de Reglas de Bloques de Hoja de Servicio, Corte, Dietas (Acuerdo Colectivo 2026) y Pluses
+      function evaluarReglasAutomaticas(sumaServicios, serviciosActivos) {
+        const ajusteInput = document.getElementById('ajusteHoras');
+        const ajusteMsg = document.getElementById('ajusteAutoMsg');
+        const corteAvisoEl = document.getElementById('corteAvisoMsg');
+
+        const tramos = serviciosActivos
+          .filter(s => s.inicio && s.fin)
+          .map(s => {
+            const m1 = timeToMinutes(s.inicio);
+            let m2 = timeToMinutes(s.fin);
+            if (m2 <= m1) m2 += 1440;
+            return {
+              ...s,
+              startMin: m1,
+              endMin: m2,
+              workMin: m2 - m1
+            };
+          })
+          .sort((a, b) => a.startMin - b.startMin);
+
+        const bloques = [];
+        const cortesPartido = [];
+
+        tramos.forEach(t => {
+          if (bloques.length === 0) {
+            bloques.push({
+              startMin: t.startMin,
+              endMin: t.endMin,
+              workMin: t.workMin,
+              servicios: [t]
+            });
+          } else {
+            const prev = bloques[bloques.length - 1];
+            const gapMin = t.startMin - prev.endMin;
+            if (gapMin < 120) {
+              prev.endMin = Math.max(prev.endMin, t.endMin);
+              prev.workMin += t.workMin;
+              prev.servicios.push(t);
+            } else {
+              cortesPartido.push(gapMin);
+              bloques.push({
+                startMin: t.startMin,
+                endMin: t.endMin,
+                workMin: t.workMin,
+                servicios: [t]
+              });
+            }
+          }
+        });
+
+        const totalMinutosBloquesServicio = bloques.reduce((acc, b) => acc + (b.endMin - b.startMin), 0);
+        const horasAmplitudServicios = Math.round((totalMinutosBloquesServicio / 60) * 100) / 100;
+
+        if (!manualAjuste) {
+          let horasObjetivo = sumaServicios;
+          let motivoAjuste = '';
+
+          if (sumaServicios > 0) {
+            if (horasAmplitudServicios > horasObjetivo) {
+              horasObjetivo = horasAmplitudServicios;
+              motivoAjuste = `Ajuste automático (+${formatNum(horasObjetivo - sumaServicios)} h) por espera interna en hoja de servicio (${formatNum(horasAmplitudServicios)} h).`;
+            }
+            if (horasObjetivo < 6) {
+              horasObjetivo = 6;
+              motivoAjuste = `Ajuste automático (+${formatNum(6 - sumaServicios)} h) para llegar al mínimo de 6,00 h.`;
+            }
+          }
+
+          const diffAuto = Math.round((horasObjetivo - sumaServicios) * 100) / 100;
+          if (diffAuto > 0) {
+            ajusteInput.value = diffAuto.toFixed(2);
+            ajusteMsg.textContent = motivoAjuste;
+          } else {
+            ajusteInput.value = '0';
+            ajusteMsg.textContent = '';
+          }
+        } else {
+          ajusteMsg.textContent = 'Ajuste editado manualmente (pulsa "Auto" para recalcular).';
+        }
+
+        const ajusteActual = parseFloat(ajusteInput.value) || 0;
+        const totalHoras = Math.round((sumaServicios + ajusteActual) * 100) / 100;
+
+        let autoComida = false;
+        if (totalMinutosBloquesServicio > 360) {
+          bloques.forEach((b) => {
+            if (b.startMin < 780) {
+              const bloqueDuracionHours = (b.endMin - b.startMin) / 60;
+              let minMananaMediodia = 0;
+              b.servicios.forEach(s => {
+                minMananaMediodia += overlapMinutes(s.startMin, s.endMin, 0, 990);
+              });
+              const hoursMananaMediodia = minMananaMediodia / 60;
+
+              if (bloqueDuracionHours >= 9 && b.endMin >= 900) {
+                autoComida = true;
+              } else if (hoursMananaMediodia > 6 && b.endMin >= 930) {
+                autoComida = true;
+              }
+            }
+          });
+        }
+        if (!manualPluses.dietaComida) {
+          document.getElementById('plusDietaComida').checked = autoComida;
+        }
+
+        let maxEndMin = 0;
+        tramos.forEach(t => {
+          if (t.endMin > maxEndMin) maxEndMin = t.endMin;
+        });
+
+        let autoCena = false;
+        if (totalMinutosBloquesServicio > 360 && maxEndMin >= 1380) {
+          autoCena = true;
+        }
+        if (!manualPluses.dietaCena) {
+          document.getElementById('plusDietaCena').checked = autoCena;
+        }
+
+        const totalNightMins = tramos.reduce((sum, t) => sum + getNightMinutes(t.inicio, t.fin), 0);
+        const nightHoursDec = Math.round((totalNightMins / 60) * 100) / 100;
+        const hasNight = totalNightMins > 0;
+
+        if (!manualPluses.nocturnidad) {
+          document.getElementById('plusNocturnidad').checked = hasNight;
+          document.getElementById('plusNocturnidadHoras').value = nightHoursDec.toFixed(2);
+        }
+
+        let autoPartido = false;
+        let partidoHoursDec = 0;
+        let avisoCorteTexto = '';
+
+        if (cortesPartido.length > 0) {
+          const maxCorteMin = Math.max(...cortesPartido);
+          const corteHoras = maxCorteMin / 60;
+          const hasLineaOrDisc = tramos.some(s => s.r || s.d);
+          const allOnlyEscolar = tramos.every(s => s.esc && !s.r && !s.d);
+
+          if (hasLineaOrDisc) {
+            autoPartido = true;
+            partidoHoursDec = Math.round(Math.min(4, Math.max(2, corteHoras)) * 100) / 100;
+          } else if (allOnlyEscolar) {
+            autoPartido = false;
+            partidoHoursDec = 0;
+          }
+
+          if (maxCorteMin > 240) {
+            const excesoH = (maxCorteMin - 240) / 60;
+            avisoCorteTexto = `Aviso corte: descanso de ${formatNum(corteHoras)} h (supera en +${formatNum(excesoH)} h el máximo de 4,00 h).`;
+          } else {
+            avisoCorteTexto = `Corte partido detectado: ${formatNum(corteHoras)} h (dentro del tramo 2,00 h – 4,00 h).`;
+          }
+        }
+
+        if (!manualPluses.turnoPartido) {
+          document.getElementById('plusTurnoPartido').checked = autoPartido;
+          document.getElementById('plusTurnoPartidoHoras').value = partidoHoursDec.toFixed(2);
+        }
+
+        if (avisoCorteTexto) {
+          corteAvisoEl.style.display = 'block';
+          corteAvisoEl.textContent = avisoCorteTexto;
+        } else {
+          corteAvisoEl.style.display = 'none';
+          corteAvisoEl.textContent = '';
+        }
+
+        return totalHoras;
+      }
+
+      function recalcularTodo() {
+        const f1 = calcDiffHours(document.getElementById('fichaje1In').value, document.getElementById('fichaje1Out').value);
+        const f2 = calcDiffHours(document.getElementById('fichaje2In').value, document.getElementById('fichaje2Out').value);
+        const totalFichador = Math.round((f1 + f2) * 100) / 100;
+        document.getElementById('totalFichadorBadge').textContent = `${formatNum(totalFichador)} h`;
+
+        let sumaServicios = 0;
+        const serviciosActivos = [];
+        for (let i = 1; i <= 5; i++) {
+          const inicio = document.getElementById(`srvIn_${i}`).value;
+          const fin = document.getElementById(`srvOut_${i}`).value;
+          const h = calcDiffHours(inicio, fin);
+          document.getElementById(`srvTotal_${i}`).value = formatNum(h);
+          sumaServicios += h;
+
+          if (inicio || fin) {
+            serviciosActivos.push({
+              inicio,
+              fin,
+              r: document.getElementById(`srvTipoR_${i}`).checked,
+              esc: document.getElementById(`srvTipoEsc_${i}`).checked,
+              d: document.getElementById(`srvTipoD_${i}`).checked
+            });
+          }
+        }
+        sumaServicios = Math.round(sumaServicios * 100) / 100;
+
+        const totalHoras = evaluarReglasAutomaticas(sumaServicios, serviciosActivos);
+
+        document.getElementById('subtotalServiciosBadge').textContent = `${formatNum(sumaServicios)} h`;
+        document.getElementById('sumaServiciosInput').value = formatNum(sumaServicios);
+        document.getElementById('totalHorasFinal').textContent = formatNum(totalHoras);
+
+        updatePlusHighlights();
+
+        for (let i = 1; i <= 5; i++) {
+          const kIn = parseFloat(document.getElementById(`vehKmIn_${i}`).value) || 0;
+          const kOut = parseFloat(document.getElementById(`vehKmOut_${i}`).value) || 0;
+          const diffKm = kOut > kIn ? (kOut - kIn) : 0;
+          document.getElementById(`kmRecorridos_${i}`).textContent = `${diffKm.toLocaleString('es-ES')} km`;
+        }
+
+        let totalBruto = 0;
+        DENOMINACIONES.forEach((valor, idx) => {
+          const qty = parseInt(document.getElementById(`cashQty_${idx}`).value, 10) || 0;
+          const sub = Math.round(qty * valor * 100) / 100;
+          totalBruto += sub;
+          document.getElementById(`cashSub_${idx}`).textContent = `${formatNum(sub)} €`;
+        });
+        totalBruto = Math.round(totalBruto * 100) / 100;
+        document.getElementById('totalBrutoArqueo').textContent = `${formatNum(totalBruto)} €`;
+
+        let totalDescuento = 0;
+        for (let i = 1; i <= 4; i++) {
+          const val = parseFloat(document.getElementById(`descImporte_${i}`).value) || 0;
+          totalDescuento += val;
+        }
+        const totalFinal = Math.round((totalBruto - totalDescuento) * 100) / 100;
+        document.getElementById('totalFinalArqueo').textContent = `${formatNum(totalFinal)} €`;
+      }
+
+      function collectFormData() {
+        const fecha = document.getElementById('parteFecha').value || getTodayLocalISO();
+        const id = (isEditingSaved && currentParteId) ? currentParteId : (currentParteId || `parte_${fecha}_${Date.now()}`);
+
+        const servicios = [];
+        for (let i = 1; i <= 5; i++) {
+          servicios.push({
+            r: document.getElementById(`srvTipoR_${i}`).checked,
+            esc: document.getElementById(`srvTipoEsc_${i}`).checked,
+            d: document.getElementById(`srvTipoD_${i}`).checked,
+            inicio: document.getElementById(`srvIn_${i}`).value,
+            fin: document.getElementById(`srvOut_${i}`).value,
+            pax: document.getElementById(`srvPax_${i}`).value,
+            desc: document.getElementById(`srvDesc_${i}`).value
+          });
+        }
+
+        const vehiculos = [];
+        for (let i = 1; i <= 5; i++) {
+          vehiculos.push({
+            bus: document.getElementById(`vehBus_${i}`).value,
+            kmIn: document.getElementById(`vehKmIn_${i}`).value,
+            kmOut: document.getElementById(`vehKmOut_${i}`).value,
+            aceite: document.getElementById(`vehAceite_${i}`).value,
+            lavado: document.getElementById(`vehLavado_${i}`).value
+          });
+        }
+
+        const repostajes = [];
+        for (let i = 1; i <= 5; i++) {
+          repostajes.push({
+            litros: document.getElementById(`repLitros_${i}`).value,
+            euros: document.getElementById(`repEuros_${i}`).value,
+            kms: document.getElementById(`repKms_${i}`).value
+          });
+        }
+
+        const estaciones = Array.from(document.querySelectorAll('.station-chk:checked')).map(c => c.value);
+
+        const arqueo = DENOMINACIONES.map((valor, idx) => ({
+          valor,
+          qty: document.getElementById(`cashQty_${idx}`).value
+        }));
+
+        const descuentos = [];
+        for (let i = 1; i <= 4; i++) {
+          descuentos.push({
+            concepto: document.getElementById(`descConcepto_${i}`).value,
+            importe: document.getElementById(`descImporte_${i}`).value
+          });
+        }
+
+        const recRadio = document.querySelector('input[name="reclamacion"]:checked');
+
+        return {
+          id,
+          isEditingSaved: Boolean(isEditingSaved && currentParteId),
+          updatedAt: new Date().toISOString(),
+          manualAjuste,
+          manualPluses: { ...manualPluses },
+          nombre: document.getElementById('conductorNombre').value,
+          fecha,
+          fichaje1In: document.getElementById('fichaje1In').value,
+          fichaje1Out: document.getElementById('fichaje1Out').value,
+          fichaje2In: document.getElementById('fichaje2In').value,
+          fichaje2Out: document.getElementById('fichaje2Out').value,
+          servicios,
+          ajusteHoras: document.getElementById('ajusteHoras').value,
+          sumaServiciosTexto: document.getElementById('sumaServiciosInput').value,
+          totalHorasTexto: document.getElementById('totalHorasFinal').textContent,
+          formacionIn: document.getElementById('formacionIn').value,
+          formacionOut: document.getElementById('formacionOut').value,
+          formacionDesc: document.getElementById('formacionDesc').value,
+          pluses: {
+            dietaComida: document.getElementById('plusDietaComida').checked,
+            turnoPartido: document.getElementById('plusTurnoPartido').checked,
+            turnoPartidoHoras: document.getElementById('plusTurnoPartidoHoras').value,
+            dietaCena: document.getElementById('plusDietaCena').checked,
+            remolque: document.getElementById('plusRemolque').checked,
+            festivo: document.getElementById('plusFestivo').checked,
+            dispCorte: document.getElementById('plusDispCorte').checked,
+            partidoEsp: document.getElementById('plusPartidoEsp').checked,
+            nocturnidad: document.getElementById('plusNocturnidad').checked,
+            nocturnidadHoras: document.getElementById('plusNocturnidadHoras').value,
+            kmsPart: document.getElementById('plusKmsPart').checked,
+            otros: document.getElementById('plusOtros').checked,
+            remolqueDetalle: document.getElementById('plusRemolqueDetalle').value
+          },
+          vehiculos,
+          repostajes,
+          estaciones,
+          adblueLitros: document.getElementById('adblueLitros').value,
+          incidenciasServicio: document.getElementById('incidenciasServicio').value,
+          objPerdido: document.getElementById('objPerdido').value,
+          objBus: document.getElementById('objBus').value,
+          objExpedicion: document.getElementById('objExpedicion').value,
+          objObs: document.getElementById('objObs').value,
+          reclamacion: recRadio ? recRadio.value : 'no',
+          hojaReclamacion: document.getElementById('hojaReclamacion').value,
+          libroReclamacion: document.getElementById('libroReclamacion').value,
+          anomaliaBus: document.getElementById('anomaliaBus').value,
+          anomaliaDesc: document.getElementById('anomaliaDesc').value,
+          sugerencias: document.getElementById('sugerencias').value,
+          arqueo,
+          descuentos,
+          totalBrutoTexto: document.getElementById('totalBrutoArqueo').textContent,
+          totalFinalTexto: document.getElementById('totalFinalArqueo').textContent
+        };
+      }
+
+      function loadFormData(data, fromSavedHistory = false) {
+        clearFieldErrors();
+        currentParteId = data.id || null;
+        isEditingSaved = Boolean(fromSavedHistory && currentParteId);
+        manualAjuste = !!data.manualAjuste;
+        manualPluses = Object.assign(
+          { dietaComida: false, dietaCena: false, turnoPartido: false, nocturnidad: false },
+          data.manualPluses || {}
+        );
+
+        document.getElementById('conductorNombre').value = data.nombre || '';
+        document.getElementById('parteFecha').value = data.fecha || getTodayLocalISO();
+        document.getElementById('fichaje1In').value = data.fichaje1In || '';
+        document.getElementById('fichaje1Out').value = data.fichaje1Out || '';
+        document.getElementById('fichaje2In').value = data.fichaje2In || '';
+        document.getElementById('fichaje2Out').value = data.fichaje2Out || '';
+
+        for (let i = 1; i <= 5; i++) {
+          const s = (data.servicios || [])[i - 1] || {};
+          document.getElementById(`srvTipoR_${i}`).checked = !!s.r;
+          document.getElementById(`srvTipoEsc_${i}`).checked = !!s.esc;
+          document.getElementById(`srvTipoD_${i}`).checked = !!s.d;
+          document.getElementById(`srvIn_${i}`).value = s.inicio || '';
+          document.getElementById(`srvOut_${i}`).value = s.fin || '';
+          document.getElementById(`srvPax_${i}`).value = s.pax || '';
+          document.getElementById(`srvDesc_${i}`).value = s.desc || '';
+          lastAppliedTemplate[i] = (s.desc || '').trim().toLowerCase();
+        }
+
+        document.getElementById('ajusteHoras').value = data.ajusteHoras || '0';
+        document.getElementById('formacionIn').value = data.formacionIn || '';
+        document.getElementById('formacionOut').value = data.formacionOut || '';
+        document.getElementById('formacionDesc').value = data.formacionDesc || '';
+
+        const p = data.pluses || {};
+        document.getElementById('plusDietaComida').checked = !!p.dietaComida;
+        document.getElementById('plusTurnoPartido').checked = !!p.turnoPartido;
+        document.getElementById('plusTurnoPartidoHoras').value = p.turnoPartidoHoras || '0.00';
+        document.getElementById('plusDietaCena').checked = !!p.dietaCena;
+        document.getElementById('plusRemolque').checked = !!p.remolque;
+        document.getElementById('plusFestivo').checked = !!p.festivo;
+        document.getElementById('plusDispCorte').checked = !!p.dispCorte;
+        document.getElementById('plusPartidoEsp').checked = !!p.partidoEsp;
+        document.getElementById('plusNocturnidad').checked = !!p.nocturnidad;
+        document.getElementById('plusNocturnidadHoras').value = p.nocturnidadHoras || '0.00';
+        document.getElementById('plusKmsPart').checked = !!p.kmsPart;
+        document.getElementById('plusOtros').checked = !!p.otros;
+        document.getElementById('plusRemolqueDetalle').value = p.remolqueDetalle || '';
+
+        for (let i = 1; i <= 5; i++) {
+          const v = (data.vehiculos || [])[i - 1] || {};
+          document.getElementById(`vehBus_${i}`).value = v.bus || '';
+          document.getElementById(`vehKmIn_${i}`).value = v.kmIn || '';
+          document.getElementById(`vehKmOut_${i}`).value = v.kmOut || '';
+          document.getElementById(`vehAceite_${i}`).value = v.aceite || '';
+          document.getElementById(`vehLavado_${i}`).value = v.lavado || 'NO';
+        }
+
+        for (let i = 1; i <= 5; i++) {
+          const r = (data.repostajes || [])[i - 1] || {};
+          document.getElementById(`repLitros_${i}`).value = r.litros || '';
+          document.getElementById(`repEuros_${i}`).value = r.euros || '';
+          document.getElementById(`repKms_${i}`).value = r.kms || '';
+        }
+
+        const estSet = new Set(data.estaciones || []);
+        document.querySelectorAll('.station-chk').forEach(chk => {
+          chk.checked = estSet.has(chk.value);
+        });
+
+        document.getElementById('adblueLitros').value = data.adblueLitros || '';
+        document.getElementById('incidenciasServicio').value = data.incidenciasServicio || '';
+        document.getElementById('objPerdido').value = data.objPerdido || '';
+        document.getElementById('objBus').value = data.objBus || '';
+        document.getElementById('objExpedicion').value = data.objExpedicion || '';
+        document.getElementById('objObs').value = data.objObs || '';
+
+        const recVal = data.reclamacion || 'no';
+        const radio = document.querySelector(`input[name="reclamacion"][value="${recVal}"]`);
+        if (radio) radio.checked = true;
+        document.getElementById('hojaReclamacion').value = data.hojaReclamacion || '';
+        document.getElementById('libroReclamacion').value = data.libroReclamacion || '';
+        document.getElementById('anomaliaBus').value = data.anomaliaBus || '';
+        document.getElementById('anomaliaDesc').value = data.anomaliaDesc || '';
+        document.getElementById('sugerencias').value = data.sugerencias || '';
+
+        DENOMINACIONES.forEach((_, idx) => {
+          const a = (data.arqueo || [])[idx] || {};
+          const el = document.getElementById(`cashQty_${idx}`);
+          if (el) el.value = a.qty || '';
+        });
+
+        for (let i = 1; i <= 4; i++) {
+          const d = (data.descuentos || [])[i - 1] || {};
+          document.getElementById(`descConcepto_${i}`).value = d.concepto || '';
+          document.getElementById(`descImporte_${i}`).value = d.importe || '';
+        }
+
+        updateEditModeUI();
+        recalcularTodo();
+      }
+
+      async function resetNuevoParte() {
+        const nombreCfg = await dbGet(STORE_CONFIG, 'conductorNombre');
+        currentParteId = null;
+        isEditingSaved = false;
+        manualAjuste = false;
+        manualPluses = { dietaComida: false, dietaCena: false, turnoPartido: false, nocturnidad: false };
+        lastAppliedTemplate = { 1: '', 2: '', 3: '', 4: '', 5: '' };
+        loadFormData({
+          id: null,
+          nombre: nombreCfg ? nombreCfg.value : '',
+          fecha: getTodayLocalISO(),
+          isEditingSaved: false,
+          manualAjuste: false,
+          manualPluses: { ...manualPluses },
+          servicios: Array(5).fill({}),
+          vehiculos: Array(5).fill({}),
+          repostajes: Array(5).fill({}),
+          arqueo: DENOMINACIONES.map(v => ({ valor: v, qty: '' })),
+          descuentos: Array(4).fill({})
+        }, false);
+        await dbDelete(STORE_CONFIG, 'current_draft');
+      }
+
+      function getPlusesList(data) {
+        const p = data.pluses || {};
+        const list = [];
+        if (p.dietaComida) list.push('Dieta Comida (13,63 €)');
+        if (p.dietaCena) list.push('Dieta Cena (11,35 €)');
+        if (p.turnoPartido) list.push(`Plus Turno Partido (${formatNum(p.turnoPartidoHoras)} h)`);
+        if (p.nocturnidad) list.push(`Nocturnidad (${formatNum(p.nocturnidadHoras)} h)`);
+        if (p.festivo) list.push('Plus Día Festivo');
+        if (p.remolque) list.push(`Plus Remolque Bicis${p.remolqueDetalle ? ' (' + p.remolqueDetalle + ')' : ''}`);
+        if (p.dispCorte) list.push('Disp. Corte Máximo');
+        if (p.partidoEsp) list.push('P. T. Partido Esp.');
+        if (p.kmsPart) list.push('Kms Particulares');
+        if (p.otros) list.push(`Otros Conceptos${p.remolqueDetalle && !p.remolque ? ' (' + p.remolqueDetalle + ')' : ''}`);
+        return list;
+      }
+
+      // RESUMEN ORGANIZADO EN 6 BLOQUES
+      function buildResumenHTML(data) {
+        const plusesActivos = getPlusesList(data);
+        const sumaSrvTxt = data.sumaServiciosTexto || formatNum(
+          (data.servicios || []).reduce((acc, s) => acc + calcDiffHours(s.inicio, s.fin), 0)
+        );
+
+        let html = '';
+
+        // BLOQUE 1: CONDUCTOR Y FICHAJES
+        html += `
+          <div class="res-block" style="background:var(--fichador-bg); border-color:var(--fichador-border);">
+            <div class="res-block-hdr" style="background:var(--fichador-hdr);">
+              <span>1. Conductor y Fichajes</span>
+              <span style="font-size:0.86rem;">${data.fecha || '-'}</span>
+            </div>
+            <div class="res-inline-grid">
+              <div class="res-inline-chip"><span>Conductor:</span><strong>${data.nombre || '-'}</strong></div>
+              <div class="res-inline-chip"><span>Fich 1:</span><strong>${data.fichaje1In || '--:--'} → ${data.fichaje1Out || '--:--'}</strong></div>
+              ${(data.fichaje2In || data.fichaje2Out) ? `<div class="res-inline-chip"><span>Fich 2:</span><strong>${data.fichaje2In || '--:--'} → ${data.fichaje2Out || '--:--'}</strong></div>` : ''}
+              ${(data.formacionIn || data.formacionOut || data.formacionDesc) ? `<div class="res-inline-chip"><span>Formación:</span><strong>${data.formacionIn || ''}–${data.formacionOut || ''} ${data.formacionDesc || ''}</strong></div>` : ''}
+            </div>
+          </div>
+        `;
+
+        // BLOQUE 2: HOJA DE SERVICIOS
+        let tarjetasServicios = '';
+        for (let i = 0; i < 5; i++) {
+          const s = (data.servicios || [])[i] || {};
+          if (!(s.inicio || s.fin || s.desc || s.pax)) continue;
+          const num = i + 1;
+          const tipos = [s.r ? 'R' : '', s.esc ? 'Esc' : '', s.d ? 'D' : ''].filter(Boolean).join('/') || '-';
+          const hrsSrv = formatNum(calcDiffHours(s.inicio, s.fin));
+          tarjetasServicios += `
+            <div class="res-srv-box srv-theme-${num}">
+              <div class="res-srv-top">
+                <div class="res-srv-title">
+                  <span class="res-srv-pill c${num}">S${num}</span>
+                  <span>${s.desc || 'Sin descripción'}</span>
+                </div>
+              </div>
+              <div class="res-srv-metrics">
+                <div class="res-srv-metric"><small>Tipo</small><strong>${tipos}</strong></div>
+                <div class="res-srv-metric"><small>Inicio</small><strong>${s.inicio || '--:--'}</strong></div>
+                <div class="res-srv-metric"><small>Fin</small><strong>${s.fin || '--:--'}</strong></div>
+                <div class="res-srv-metric"><small>Horas</small><strong style="color:var(--accent);">${hrsSrv}</strong></div>
+                <div class="res-srv-metric"><small>PAX</small><strong>${s.pax || '0'}</strong></div>
+              </div>
+            </div>
+          `;
+        }
+
+        html += `
+          <div class="res-block">
+            <div class="res-block-hdr">
+              <span>2. Hoja de Servicios</span>
+              <span>${sumaSrvTxt} h</span>
+            </div>
+            ${tarjetasServicios || `<p style="font-size:0.82rem; color:var(--muted);">Sin servicios registrados.</p>`}
+            <div class="res-kpi-strip">
+              <div class="res-kpi">
+                <small>Ajuste</small>
+                <strong>${formatNum(data.ajusteHoras)} h</strong>
+              </div>
+              <div class="res-kpi">
+                <small>Suma Srv</small>
+                <strong>${sumaSrvTxt} h</strong>
+              </div>
+              <div class="res-kpi highlight">
+                <small>Total Horas</small>
+                <strong>${data.totalHorasTexto || '0,00'} h</strong>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // BLOQUE 3: VEHÍCULOS Y KILÓMETROS (BUS Nº A LA IZQUIERDA Y KM INI ENCIMA DE KM FIN)
+        let tarjetasVehiculos = '';
+        for (let i = 0; i < 5; i++) {
+          const s = (data.servicios || [])[i] || {};
+          const v = (data.vehiculos || [])[i] || {};
+          if (!(s.inicio || s.fin || v.bus || v.kmIn || v.kmOut)) continue;
+          const num = i + 1;
+          const kIn = Number(v.kmIn) || 0;
+          const kOut = Number(v.kmOut) || 0;
+          const diffKm = kOut > kIn ? (kOut - kIn) : 0;
+          tarjetasVehiculos += `
+            <div class="res-veh-box srv-theme-${num}">
+              <span class="res-srv-pill c${num}">S${num}</span>
+              <div class="res-veh-bus-col">
+                <small>Bus Nº</small>
+                <strong>${v.bus || '-'}</strong>
+              </div>
+              <div class="res-veh-km-stack">
+                <div class="res-veh-km-line"><span>Km Ini:</span><strong>${v.kmIn || '0'}</strong></div>
+                <div class="res-veh-km-line"><span>Km Fin:</span><strong>${v.kmOut || '0'}</strong></div>
+              </div>
+              <div class="res-veh-extra-col">
+                <div class="res-veh-item"><span>Kms:</span><strong style="color:var(--accent);">+${diffKm}</strong></div>
+                <div class="res-veh-item"><span>Lav:</span><strong>${v.lavado || 'NO'}</strong></div>
+                ${v.aceite ? `<div class="res-veh-item"><span>Ac:</span><strong>${v.aceite}L</strong></div>` : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        html += `
+          <div class="res-block">
+            <div class="res-block-hdr">
+              <span>3. Vehículos y Kilómetros</span>
+              <span>Bus / Kms / Lav</span>
+            </div>
+            ${tarjetasVehiculos || `<p style="font-size:0.82rem; color:var(--muted);">Sin vehículos registrados.</p>`}
+          </div>
+        `;
+
+        // BLOQUE 4: DIETAS Y PLUSES
+        html += `
+          <div class="res-block" style="background:var(--sec-pluses-bg); border-color:var(--sec-pluses-border);">
+            <div class="res-block-hdr" style="background:var(--sec-pluses-hdr);">
+              <span>4. Dietas y Pluses</span>
+              <span>${plusesActivos.length} activos</span>
+            </div>
+            ${plusesActivos.length
+              ? `<div class="res-plus-list">${plusesActivos.map(pl => `<div class="res-plus-row"><span>✓ ${pl}</span></div>`).join('')}</div>`
+              : `<p style="font-size:0.82rem; color:var(--muted);">Ninguna dieta ni plus marcado.</p>`
+            }
+          </div>
+        `;
+
+        // BLOQUE 5: REPOSTAJES E INCIDENCIAS (SOLO SI HAY DATOS)
+        const repActivos = (data.repostajes || [])
+          .map((r, idx) => ({ ...r, num: idx + 1 }))
+          .filter(r => r.litros || r.euros || r.kms);
+        const hayBloque5 = repActivos.length > 0 ||
+          (data.estaciones && data.estaciones.length > 0) ||
+          data.adblueLitros ||
+          data.incidenciasServicio ||
+          data.objPerdido ||
+          data.anomaliaBus ||
+          data.reclamacion === 'si' ||
+          data.sugerencias;
+
+        if (hayBloque5) {
+          html += `
+            <div class="res-block" style="background:var(--sec-incidencias-bg); border-color:var(--sec-incidencias-border);">
+              <div class="res-block-hdr" style="background:var(--sec-incidencias-hdr);">
+                <span>5. Repostajes e Incidencias</span>
+              </div>
+              <div class="res-inline-grid">
+          `;
+          repActivos.forEach(r => {
+            html += `<div class="res-inline-chip"><span>Gasoil S${r.num}:</span><strong>${r.litros || '0'}L · ${r.euros || '0'}€ (Km ${r.kms || '-'})</strong></div>`;
+          });
+          if (data.estaciones && data.estaciones.length) html += `<div class="res-inline-chip"><span>Estación:</span><strong>${data.estaciones.join(', ')}</strong></div>`;
+          if (data.adblueLitros) html += `<div class="res-inline-chip"><span>AdBlue:</span><strong>${data.adblueLitros} L</strong></div>`;
+          if (data.incidenciasServicio) html += `<div class="res-inline-chip"><span>Incidencias:</span><strong>${data.incidenciasServicio}</strong></div>`;
+          if (data.objPerdido) html += `<div class="res-inline-chip"><span>Obj. Perdido:</span><strong>${data.objPerdido} (Bus ${data.objBus || '-'}${data.objExpedicion ? ', Exp ' + data.objExpedicion : ''})</strong></div>`;
+          if (data.objObs) html += `<div class="res-inline-chip"><span>Obs. Obj:</span><strong>${data.objObs}</strong></div>`;
+          if (data.reclamacion === 'si') html += `<div class="res-inline-chip"><span>Reclamación:</span><strong>Hoja ${data.hojaReclamacion || '-'} / Libro ${data.libroReclamacion || '-'}</strong></div>`;
+          if (data.anomaliaBus || data.anomaliaDesc) html += `<div class="res-inline-chip"><span>Anomalía Bus ${data.anomaliaBus || '-'}:</span><strong>${data.anomaliaDesc || '-'}</strong></div>`;
+          if (data.sugerencias) html += `<div class="res-inline-chip"><span>Sugerencias:</span><strong>${data.sugerencias}</strong></div>`;
+          html += `</div></div>`;
+        }
+
+        // BLOQUE 6: ARQUEO DE CAJA (€)
+        const cashActivos = (data.arqueo || []).filter(a => Number(a.qty) > 0);
+        const descActivos = (data.descuentos || []).filter(d => d.concepto || Number(d.importe) !== 0);
+        html += `
+          <div class="res-block">
+            <div class="res-block-hdr dark">
+              <span>6. Arqueo de Caja (€)</span>
+              <span>${data.totalFinalTexto || '0,00 €'}</span>
+            </div>
+            ${cashActivos.length ? `
+              <div class="res-cash-grid">
+                ${cashActivos.map(a => `
+                  <div class="res-cash-cell">
+                    <span>${formatNum(a.valor)}€ × ${a.qty} =</span>
+                    <strong>${formatNum(a.valor * a.qty)} €</strong>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<p style="font-size:0.82rem; color:var(--muted); margin-bottom:6px;">Sin efectivo desglosado.</p>`}
+            <div class="res-inline-grid">
+              <div class="res-inline-chip"><span>Total Liq.:</span><strong>${data.totalBrutoTexto || '0,00 €'}</strong></div>
+              ${descActivos.map(d => `<div class="res-inline-chip"><span>Desc (${d.concepto || 'Ajuste'}):</span><strong>-${formatNum(d.importe)} €</strong></div>`).join('')}
+            </div>
+            <div class="res-total-box">
+              <span>TOTAL FINAL</span>
+              <strong>${data.totalFinalTexto || '0,00 €'}</strong>
+            </div>
+          </div>
+        `;
+
+        return html;
+      }
+
+      function buildSingleServicioCopyText(data, idx) {
+        const s = (data.servicios || [])[idx] || {};
+        const v = (data.vehiculos || [])[idx] || {};
+        const r = (data.repostajes || [])[idx] || {};
+        const tipos = [s.r ? 'R' : '', s.esc ? 'Esc' : '', s.d ? 'D' : ''].filter(Boolean).join('/');
+        const hrsSrv = formatNum(calcDiffHours(s.inicio, s.fin));
+        const lines = [
+          `S${idx + 1} [${tipos}] ${s.inicio || '--:--'}-${s.fin || '--:--'} (${hrsSrv}h) | ${s.desc || ''} | PAX: ${s.pax || 0}`,
+          `Bus: ${v.bus || '-'} | Km Ini: ${v.kmIn || 0} | Km Fin: ${v.kmOut || 0} | Lav: ${v.lavado || 'NO'}${v.aceite ? ' | Ac: ' + v.aceite + 'L' : ''}`
+        ];
+        if (r.litros || r.euros) {
+          lines.push(`Gasoil: ${r.litros || 0}L (${r.euros || 0}€) Km: ${r.kms || '-'}`);
+        }
+        return lines.join('\n');
+      }
+
+      function buildPlainCopyText(data) {
+        const lines = [];
+        const plusesActivos = getPlusesList(data);
+
+        lines.push(`PARTE DIARIO · ${data.fecha || ''}`);
+        lines.push(`Conductor: ${data.nombre || '-'}`);
+        lines.push(`Fich 1: ${data.fichaje1In || '--:--'} - ${data.fichaje1Out || '--:--'}`);
+        if (data.fichaje2In || data.fichaje2Out) {
+          lines.push(`Fich 2: ${data.fichaje2In || '--:--'} - ${data.fichaje2Out || '--:--'}`);
+        }
+        lines.push(`Ajuste: ${formatNum(data.ajusteHoras)} h | TOTAL HORAS: ${data.totalHorasTexto} h`);
+        lines.push(`Pluses/Dietas: ${plusesActivos.length ? plusesActivos.join(', ') : 'Ninguno'}`);
+
+        lines.push('-------------------------');
+        for (let i = 0; i < 5; i++) {
+          const s = (data.servicios || [])[i] || {};
+          const v = (data.vehiculos || [])[i] || {};
+          if (!(s.inicio || s.fin || s.desc || v.bus || v.kmIn || v.kmOut)) continue;
+          lines.push(buildSingleServicioCopyText(data, i));
+        }
+
+        lines.push('-------------------------');
+        lines.push('ARQUEO RECAUDACIÓN:');
+        (data.arqueo || []).filter(a => Number(a.qty) > 0).forEach(a => {
+          lines.push(`  ${formatNum(a.valor)} € x ${a.qty} = ${formatNum(a.valor * a.qty)} €`);
+        });
+        lines.push(`TOTAL LIQ.: ${data.totalBrutoTexto || '0,00 €'}`);
+        (data.descuentos || []).filter(d => d.concepto || Number(d.importe) !== 0).forEach(d => {
+          lines.push(`  Descuento (${d.concepto || 'Ajuste'}): -${formatNum(d.importe)} €`);
+        });
+        lines.push(`TOTAL FINAL: ${data.totalFinalTexto || '0,00 €'}`);
+
+        return lines.join('\n');
+      }
+
+      function openResumenModal(data, titulo = 'Resumen para Ordenador') {
+        currentResumenData = data;
+        document.getElementById('resumenModalTitulo').textContent = titulo;
+        const cont = document.getElementById('resumenContenido');
+        cont.innerHTML = buildResumenHTML(data);
+        document.getElementById('modalResumen').classList.add('open');
+      }
+
+      function downloadMonthArchive(ymKey, monthPartes, mode) {
+        const isCiclo = mode === 'ciclo16';
+        const prefix = isCiclo ? 'ParteDiario_Ciclo_' : 'ParteDiario_Mes_';
+        const payload = {
+          app: 'Parte Diario Pro',
+          version: APP_VERSION,
+          tipoCorte: isCiclo ? 'ciclo_16_al_15' : 'mes_natural_1_al_31',
+          periodo: ymKey,
+          exportadoEn: new Date().toISOString(),
+          totalPartes: monthPartes.length,
+          partes: monthPartes
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${prefix}${ymKey}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Archivo ${prefix}${ymKey}.json descargado`);
+      }
+
+      function buildModeAccordion(partes, mode, sectionTitle, sectionSubtitle) {
+        const isModeOpen = openModes.has(mode);
+        const acc = document.createElement('div');
+        acc.className = 'mode-accordion' + (isModeOpen ? ' open' : '');
+
+        const groupsMap = new Map();
+        partes.forEach(p => {
+          const gKey = getGroupKeyForDate(p.fecha, mode);
+          if (!groupsMap.has(gKey)) groupsMap.set(gKey, []);
+          groupsMap.get(gKey).push(p);
+        });
+
+        const sortedGroupKeys = Array.from(groupsMap.keys()).sort((a, b) => b.localeCompare(a));
+
+        const accHdr = document.createElement('div');
+        accHdr.className = 'mode-accordion-hdr';
+        accHdr.innerHTML = `
+          <strong>
+            <span>${isModeOpen ? '▼' : '▶'}</span>
+            <span>${sectionTitle}</span>
+          </strong>
+          <small>${sectionSubtitle} · ${sortedGroupKeys.length} ${sortedGroupKeys.length === 1 ? 'mes' : 'meses'}</small>
+        `;
+
+        accHdr.addEventListener('click', () => {
+          if (openModes.has(mode)) {
+            openModes.delete(mode);
+          } else {
+            openModes.add(mode);
+          }
+          renderHistorial();
+        });
+
+        const accBody = document.createElement('div');
+        accBody.className = 'mode-accordion-body';
+
+        sortedGroupKeys.forEach(gKey => {
+          const monthPartes = groupsMap.get(gKey);
+          const totalHorasMes = monthPartes.reduce((accH, item) => accH + parseHoursText(item.totalHorasTexto), 0);
+          const stateId = `${mode}:${gKey}`;
+          const isFolderOpen = openFolderKeys.has(stateId);
+          const info = formatFolderHeaderInfo(gKey, mode);
+
+          const folder = document.createElement('div');
+          folder.className = 'month-folder' + (isFolderOpen ? ' open' : '');
+
+          const hdr = document.createElement('div');
+          hdr.className = 'month-folder-hdr';
+          hdr.innerHTML = `
+            <div class="month-folder-title">
+              <strong>
+                <span>${isFolderOpen ? '▼' : '▶'}</span>
+                <span>${info.title}</span>
+                ${info.range ? `<span class="month-range-tag">${info.range}</span>` : ''}
+              </strong>
+              <small>${monthPartes.length} ${monthPartes.length === 1 ? 'parte' : 'partes'} · ${formatNum(totalHorasMes)} h acumuladas</small>
+            </div>
+          `;
+
+          hdr.addEventListener('click', () => {
+            if (openFolderKeys.has(stateId)) {
+              openFolderKeys.delete(stateId);
+            } else {
+              openFolderKeys.add(stateId);
+            }
+            renderHistorial();
+          });
+
+          const body = document.createElement('div');
+          body.className = 'month-folder-body';
+
+          // Botón de descarga del archivo .json del mes completo dentro del desplegable
+          const actionsBar = document.createElement('div');
+          actionsBar.className = 'month-actions-bar';
+          const btnExportMonth = document.createElement('button');
+          btnExportMonth.type = 'button';
+          btnExportMonth.className = 'btn-sm';
+          btnExportMonth.style.background = 'var(--primary)';
+          btnExportMonth.style.color = '#fff';
+          btnExportMonth.textContent = mode === 'ciclo16' ? 'Descargar ciclo (.json)' : 'Descargar mes (.json)';
+          btnExportMonth.addEventListener('click', (e) => {
+            e.stopPropagation();
+            downloadMonthArchive(gKey, monthPartes, mode);
+          });
+          actionsBar.appendChild(btnExportMonth);
+          body.appendChild(actionsBar);
+
+          monthPartes.forEach(p => {
+            const serviciosResumen = (p.servicios || [])
+              .map((s, idx) => {
+                const v = (p.vehiculos || [])[idx] || {};
+                if (!s.inicio && !v.bus) return '';
+                return `S${idx + 1}: Bus ${v.bus || '-'} (${s.inicio || ''}-${s.fin || ''})`;
+              })
+              .filter(Boolean)
+              .join(' · ');
+
+            const item = document.createElement('div');
+            item.className = 'history-item' + (currentParteId === p.id && isEditingSaved ? ' active-edit' : '');
+            item.innerHTML = `
+              <div class="history-info">
+                <strong>${p.fecha || 'Sin fecha'} · ${p.totalHorasTexto || '0,00'} h</strong>
+                <small>${serviciosResumen || 'Sin servicios'}</small>
+                <small>Total Final: <b>${p.totalFinalTexto || '0,00 €'}</b></small>
+              </div>
+              <div class="history-actions">
+                <button type="button" class="btn-sm" style="background:var(--primary); color:#fff;" data-view="${p.id}">Ver</button>
+                <button type="button" class="btn-sm" style="background:var(--accent); color:#fff;" data-load="${p.id}">Editar</button>
+                <button type="button" class="btn-sm" style="background:#fee2e2; color:var(--danger);" data-del="${p.id}">Borrar</button>
+              </div>
+            `;
+            body.appendChild(item);
+          });
+
+          folder.appendChild(hdr);
+          folder.appendChild(body);
+          accBody.appendChild(folder);
+        });
+
+        acc.appendChild(accHdr);
+        acc.appendChild(accBody);
+        return acc;
+      }
+
+      async function renderHistorial() {
+        const lista = document.getElementById('historialLista');
+        const partes = await dbGetAll(STORE_PARTES);
+        partes.sort((a, b) => (b.fecha || '').localeCompare(a.fecha || '') || (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+
+        if (!partes.length) {
+          lista.innerHTML = '<p style="color:var(--muted); font-size:0.85rem;">Aún no hay partes guardados.</p>';
+          return;
+        }
+
+        lista.innerHTML = '';
+        lista.appendChild(buildModeAccordion(partes, 'ciclo16', 'Ciclo 16–15', 'Corte nómina'));
+        lista.appendChild(buildModeAccordion(partes, 'natural', 'Mes 1–31', 'Calendario'));
+
+        lista.querySelectorAll('[data-view]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const found = await dbGet(STORE_PARTES, btn.dataset.view);
+            if (found) {
+              openResumenModal(found, `Parte ${found.fecha || ''}`);
+            }
+          });
+        });
+
+        lista.querySelectorAll('[data-load]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const found = await dbGet(STORE_PARTES, btn.dataset.load);
+            if (found) {
+              loadFormData(found, true);
+              await dbPut(STORE_CONFIG, { key: 'current_draft', value: collectFormData() });
+              switchTab('tab-jornada');
+              showToast('Parte abierto para editar');
+            }
+          });
+        });
+
+        lista.querySelectorAll('[data-del]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const targetId = btn.dataset.del;
+            if (btn.dataset.confirming !== '1') {
+              btn.dataset.confirming = '1';
+              btn.textContent = '¿Seguro?';
+              btn.style.background = 'var(--danger)';
+              btn.style.color = '#fff';
+              setTimeout(() => {
+                if (btn && btn.isConnected) {
+                  btn.dataset.confirming = '';
+                  btn.textContent = 'Borrar';
+                  btn.style.background = '#fee2e2';
+                  btn.style.color = 'var(--danger)';
+                }
+              }, 3000);
+              return;
+            }
+            if (currentParteId === targetId) {
+              await resetNuevoParte();
+            }
+            await dbDelete(STORE_PARTES, targetId);
+            await cloudDeleteParte(targetId);
+            renderHistorial();
+            showToast('Parte eliminado de móvil y nube');
+          });
+        });
+      }
+
+      function switchTab(tabId) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+        if (tabId === 'tab-historial') renderHistorial();
+      }
+
+      function copyToClipboard(text, okMsg) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => showToast(okMsg));
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        buildUI();
+        await initDB();
+
+        const turnosCfg = await dbGet(STORE_CONFIG, 'saved_turnos_desc');
+        if (turnosCfg && Array.isArray(turnosCfg.value)) {
+          savedTurnosList = turnosCfg.value;
+        }
+        const templatesCfg = await dbGet(STORE_CONFIG, 'saved_turnos_templates');
+        if (templatesCfg && templatesCfg.value && typeof templatesCfg.value === 'object') {
+          savedTurnosTemplates = templatesCfg.value;
+        }
+        renderTurnosDatalist();
+
+        const cloudKeyCfg = await dbGet(STORE_CONFIG, 'cloud_sync_key');
+        if (cloudKeyCfg && cloudKeyCfg.value) {
+          cloudSyncKey = cloudKeyCfg.value;
+          document.getElementById('cloudSyncKey').value = cloudSyncKey;
+        }
+
+        const themeCfg = await dbGet(STORE_CONFIG, 'dark_mode');
+        applyTheme(!!(themeCfg && themeCfg.value));
+
+        document.getElementById('btnThemeToggle').addEventListener('click', async () => {
+          const nextDark = !document.body.classList.contains('dark-mode');
+          applyTheme(nextDark);
+          await dbPut(STORE_CONFIG, { key: 'dark_mode', value: nextDark });
+          showToast(nextDark ? 'Modo gris oscuro activado' : 'Modo claro activado');
+        });
+
+        const tutSeen = await dbGet(STORE_CONFIG, 'tutorial_seen_v1_4_2');
+        if (!tutSeen || !tutSeen.value) {
+          document.getElementById('modalTutorial').classList.add('open');
+        }
+
+        const lastDraft = await dbGet(STORE_CONFIG, 'current_draft');
+        if (lastDraft && lastDraft.value) {
+          const draft = lastDraft.value;
+          const isEditingOld = Boolean(draft.isEditingSaved && draft.id);
+          loadFormData(draft, isEditingOld);
+        } else {
+          await resetNuevoParte();
+        }
+
+        cloudSyncAll(false);
+
+        document.getElementById('cloudStatusPill').addEventListener('click', () => {
+          switchTab('tab-historial');
+          document.getElementById('cloudSyncKey').focus();
+        });
+
+        document.getElementById('btnSaveCloudKey').addEventListener('click', async () => {
+          const val = document.getElementById('cloudSyncKey').value.trim();
+          if (val.length < 4) {
+            showToast('Introduce una clave de al menos 4 caracteres', true);
+            return;
+          }
+          cloudSyncKey = val;
+          await dbPut(STORE_CONFIG, { key: 'cloud_sync_key', value: cloudSyncKey });
+          await cloudSyncAll(true);
+        });
+
+        document.getElementById('btnSyncNow').addEventListener('click', async () => {
+          await cloudSyncAll(true);
+        });
+
+        window.addEventListener('online', () => cloudSyncAll(false));
+
+        // Importación de archivos mensuales/ciclo .json
+        document.getElementById('btnImportarMes').addEventListener('click', () => {
+          document.getElementById('inputImportJson').click();
+        });
+
+        document.getElementById('inputImportJson').addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            const text = await file.text();
+            const parsed = JSON.parse(text);
+            const items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.partes) ? parsed.partes : []);
+            let importados = 0;
+            for (const item of items) {
+              if (item && item.id && item.fecha) {
+                item.isEditingSaved = false;
+                await dbPut(STORE_PARTES, item);
+                await cloudPushParte(item);
+                const gk16 = getGroupKeyForDate(item.fecha, 'ciclo16');
+                const gkNat = getGroupKeyForDate(item.fecha, 'natural');
+                if (gk16 !== 'sin-fecha') openFolderKeys.add(`ciclo16:${gk16}`);
+                if (gkNat !== 'sin-fecha') openFolderKeys.add(`natural:${gkNat}`);
+                importados++;
+              }
+            }
+            await renderHistorial();
+            showToast(importados ? `${importados} partes importados correctamente` : 'Archivo sin partes válidos', importados === 0);
+          } catch (_) {
+            showToast('No se pudo leer el archivo .json', true);
+          } finally {
+            e.target.value = '';
+          }
+        });
+
+        document.querySelectorAll('[data-autofichaje]').forEach(input => {
+          const stampIfEmpty = async () => {
+            if (!input.value) {
+              const horaActual = getNowTimeHHMM();
+              input.value = horaActual;
+              input.classList.remove('field-error');
+              supervisarEntradaEnTiempoReal(input);
+              recalcularTodo();
+              await dbPut(STORE_CONFIG, { key: 'current_draft', value: collectFormData() });
+              if (!document.getElementById('toast').classList.contains('error')) {
+                showToast(`Hora fichada: ${horaActual}`);
+              }
+            }
+          };
+          input.addEventListener('pointerdown', stampIfEmpty);
+          input.addEventListener('focus', stampIfEmpty);
+        });
+
+        document.querySelectorAll('[data-clear-fichaje]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const num = btn.dataset.clearFichaje;
+            const inEl = document.getElementById(`fichaje${num}In`);
+            const outEl = document.getElementById(`fichaje${num}Out`);
+            if (inEl) { inEl.value = ''; inEl.classList.remove('field-error'); }
+            if (outEl) { outEl.value = ''; outEl.classList.remove('field-error'); }
+            recalcularTodo();
+            await dbPut(STORE_CONFIG, { key: 'current_draft', value: collectFormData() });
+            showToast(`Fich ${num} vaciado`);
+          });
+        });
+
+        document.getElementById('btnCancelEdit').addEventListener('click', async () => {
+          await resetNuevoParte();
+          switchTab('tab-jornada');
+          showToast('Pantalla limpiada · Nuevo parte listo');
+        });
+
+        document.getElementById('ajusteHoras').addEventListener('input', () => {
+          manualAjuste = true;
+        });
+
+        document.getElementById('btnAutoAjuste6').addEventListener('click', async () => {
+          manualAjuste = false;
+          recalcularTodo();
+          await dbPut(STORE_CONFIG, { key: 'current_draft', value: collectFormData() });
+          showToast('Ajuste automático recalculado');
+        });
+
+        document.querySelectorAll('[data-autoplus]').forEach(chk => {
+          chk.addEventListener('change', () => {
+            const key = chk.dataset.autoplus;
+            manualPluses[key] = true;
+            if (key === 'nocturnidad' && !chk.checked) {
+              document.getElementById('plusNocturnidadHoras').value = '0.00';
+            }
+            if (key === 'turnoPartido' && !chk.checked) {
+              document.getElementById('plusTurnoPartidoHoras').value = '0.00';
+            }
+            updatePlusHighlights();
+          });
+        });
+
+        document.getElementById('plusNocturnidadHoras').addEventListener('input', () => {
+          manualPluses.nocturnidad = true;
+          const val = parseFloat(document.getElementById('plusNocturnidadHoras').value) || 0;
+          document.getElementById('plusNocturnidad').checked = val > 0;
+          updatePlusHighlights();
+        });
+
+        document.getElementById('plusTurnoPartidoHoras').addEventListener('input', () => {
+          manualPluses.turnoPartido = true;
+          const val = parseFloat(document.getElementById('plusTurnoPartidoHoras').value) || 0;
+          document.getElementById('plusTurnoPartido').checked = val > 0;
+          updatePlusHighlights();
+        });
+
+        document.getElementById('btnRecalcularPluses').addEventListener('click', async () => {
+          manualPluses = { dietaComida: false, dietaCena: false, turnoPartido: false, nocturnidad: false };
+          recalcularTodo();
+          await dbPut(STORE_CONFIG, { key: 'current_draft', value: collectFormData() });
+          showToast('Pluses y horas recalculados');
+        });
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        async function handleAutoSave(e) {
+          if (e && e.target) {
+            e.target.classList.remove('field-error');
+            const parentChecks = e.target.closest('.type-checks');
+            if (parentChecks) parentChecks.classList.remove('field-error');
+            if (e.target.id === 'ajusteHoras') manualAjuste = true;
+
+            if (e.type === 'change') {
+              supervisarEntradaEnTiempoReal(e.target);
+            }
+
+            if (e.target.id && e.target.id.startsWith('srvDesc_')) {
+              const idx = Number(e.target.id.split('_')[1]);
+              if (e.type === 'input' || e.type === 'change') {
+                tryAutoFillServiceFromTemplate(idx, e.target.value);
+              }
+              if (e.type === 'change') {
+                await rememberTurnoTemplate(e.target.value, {
+                  inicio: document.getElementById(`srvIn_${idx}`).value,
+                  fin: document.getElementById(`srvOut_${idx}`).value,
+                  r: document.getElementById(`srvTipoR_${idx}`).checked,
+                  esc: document.getElementById(`srvTipoEsc_${idx}`).checked,
+                  d: document.getElementById(`srvTipoD_${idx}`).checked
+                });
+              }
+            }
+
+            if (e.type === 'change' && e.target.id && (e.target.id.startsWith('srvIn_') || e.target.id.startsWith('srvOut_') || e.target.id.startsWith('srvTipo'))) {
+              const idx = Number(e.target.id.split('_')[1]);
+              const descVal = document.getElementById(`srvDesc_${idx}`).value;
+              if (descVal.trim().length >= 2) {
+                await rememberTurnoTemplate(descVal, {
+                  inicio: document.getElementById(`srvIn_${idx}`).value,
+                  fin: document.getElementById(`srvOut_${idx}`).value,
+                  r: document.getElementById(`srvTipoR_${idx}`).checked,
+                  esc: document.getElementById(`srvTipoEsc_${idx}`).checked,
+                  d: document.getElementById(`srvTipoD_${idx}`).checked
+                });
+              }
+            }
+          }
+          recalcularTodo();
+          const data = collectFormData();
+          await dbPut(STORE_CONFIG, { key: 'current_draft', value: data });
+          if (data.nombre) {
+            await dbPut(STORE_CONFIG, { key: 'conductorNombre', value: data.nombre });
+          }
+        }
+
+        document.body.addEventListener('input', handleAutoSave);
+        document.body.addEventListener('change', handleAutoSave);
+
+        document.getElementById('btnGuardarParte').addEventListener('click', async () => {
+          if (!validarParteObligatorio()) return;
+
+          const data = collectFormData();
+          for (const s of data.servicios) {
+            if (s.desc) await rememberTurnoTemplate(s.desc, s);
+          }
+
+          const wasEditing = isEditingSaved;
+          currentParteId = data.id;
+          isEditingSaved = true;
+          data.isEditingSaved = true;
+
+          const gk16 = getGroupKeyForDate(data.fecha, 'ciclo16');
+          const gkNat = getGroupKeyForDate(data.fecha, 'natural');
+          if (gk16 !== 'sin-fecha') openFolderKeys.add(`ciclo16:${gk16}`);
+          if (gkNat !== 'sin-fecha') openFolderKeys.add(`natural:${gkNat}`);
+
+          await dbPut(STORE_PARTES, data);
+          await dbPut(STORE_CONFIG, { key: 'current_draft', value: data });
+          if (data.nombre) {
+            await dbPut(STORE_CONFIG, { key: 'conductorNombre', value: data.nombre });
+          }
+
+          updateEditModeUI();
+          const synced = await cloudPushParte(data);
+          showToast(
+            synced
+              ? (wasEditing ? 'Parte actualizado en móvil y nube' : 'Parte guardado en móvil y nube')
+              : (wasEditing ? 'Parte actualizado en móvil (pendiente nube)' : 'Parte guardado en móvil (pendiente nube)')
+          );
+        });
+
+        document.getElementById('btnNuevoParte').addEventListener('click', async () => {
+          await resetNuevoParte();
+          switchTab('tab-jornada');
+          showToast('Nuevo parte listo');
+        });
+
+        document.getElementById('btnLimpiarArqueo').addEventListener('click', async () => {
+          DENOMINACIONES.forEach((_, idx) => {
+            document.getElementById(`cashQty_${idx}`).value = '';
+          });
+          for (let i = 1; i <= 4; i++) {
+            document.getElementById(`descConcepto_${i}`).value = '';
+            document.getElementById(`descImporte_${i}`).value = '';
+          }
+          recalcularTodo();
+          await dbPut(STORE_CONFIG, { key: 'current_draft', value: collectFormData() });
+          showToast('Arqueo puesto a cero');
+        });
+
+        document.getElementById('btnEntendido').addEventListener('click', async () => {
+          await dbPut(STORE_CONFIG, { key: 'tutorial_seen_v1_4_2', value: true });
+          document.getElementById('modalTutorial').classList.remove('open');
+        });
+
+        document.getElementById('btnHelp').addEventListener('click', () => {
+          document.getElementById('modalTutorial').classList.add('open');
+        });
+
+        document.getElementById('btnVerResumen').addEventListener('click', () => {
+          openResumenModal(collectFormData(), 'Resumen para Ordenador');
+        });
+
+        document.getElementById('btnCerrarResumen').addEventListener('click', () => {
+          document.getElementById('modalResumen').classList.remove('open');
+        });
+
+        document.getElementById('btnCopiarResumen').addEventListener('click', () => {
+          if (currentResumenData) copyToClipboard(buildPlainCopyText(currentResumenData), 'Parte completo copiado');
+        });
+
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
